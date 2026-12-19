@@ -1,0 +1,686 @@
+{
+  "meta": {
+    "data_version": "demo-2026-06",
+    "prompt_version": "f0-cause-v1",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "fetched_at": "2026-06-17T23:20:00+07:00",
+    "source": "Demo snapshot assembled from public references and normalized for local extension testing.",
+    "notes": "Mock data for FinPilot demo only. Do not use as production market data."
+  },
+  "symbols": [
+    "FPT",
+    "NVL",
+    "LPB"
+  ],
+  "historical_candles": {
+    "FPT": [
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-05-28T14:45:00+07:00",
+        "open": 77900,
+        "high": 78100,
+        "low": 76600,
+        "close": 77100,
+        "volume": 7480000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-05-29T14:45:00+07:00",
+        "open": 77100,
+        "high": 78500,
+        "low": 76900,
+        "close": 78200,
+        "volume": 9140000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-01T14:45:00+07:00",
+        "open": 78000,
+        "high": 78400,
+        "low": 76200,
+        "close": 76600,
+        "volume": 10300000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-02T14:45:00+07:00",
+        "open": 76600,
+        "high": 77200,
+        "low": 75200,
+        "close": 75400,
+        "volume": 12100000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-03T14:45:00+07:00",
+        "open": 75400,
+        "high": 75800,
+        "low": 73600,
+        "close": 74100,
+        "volume": 14600000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-04T14:45:00+07:00",
+        "open": 74100,
+        "high": 75200,
+        "low": 73800,
+        "close": 74700,
+        "volume": 10900000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-05T14:45:00+07:00",
+        "open": 74700,
+        "high": 75100,
+        "low": 73300,
+        "close": 73600,
+        "volume": 11700000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-08T14:45:00+07:00",
+        "open": 73500,
+        "high": 74200,
+        "low": 72500,
+        "close": 73000,
+        "volume": 13400000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-09T14:45:00+07:00",
+        "open": 73000,
+        "high": 73800,
+        "low": 72100,
+        "close": 73300,
+        "volume": 9500000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-10T14:45:00+07:00",
+        "open": 73300,
+        "high": 74000,
+        "low": 72400,
+        "close": 72800,
+        "volume": 10800000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-11T14:45:00+07:00",
+        "open": 72800,
+        "high": 73600,
+        "low": 72000,
+        "close": 73100,
+        "volume": 8900000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-12T14:45:00+07:00",
+        "open": 73100,
+        "high": 73700,
+        "low": 72500,
+        "close": 73000,
+        "volume": 7600000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-15T14:45:00+07:00",
+        "open": 73000,
+        "high": 73600,
+        "low": 72100,
+        "close": 72500,
+        "volume": 10200000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-16T14:45:00+07:00",
+        "open": 72500,
+        "high": 73400,
+        "low": 72200,
+        "close": 73200,
+        "volume": 9800000
+      },
+      {
+        "symbol": "FPT",
+        "timestamp": "2026-06-17T14:45:00+07:00",
+        "open": 73300,
+        "high": 73400,
+        "low": 72200,
+        "close": 72300,
+        "volume": 10652200
+      }
+    ],
+    "NVL": [
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-18T14:45:00+07:00",
+        "open": 16093,
+        "high": 16372,
+        "low": 15814,
+        "close": 15953,
+        "volume": 15990000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-19T14:45:00+07:00",
+        "open": 15953,
+        "high": 16047,
+        "low": 15209,
+        "close": 15535,
+        "volume": 25760000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-20T14:45:00+07:00",
+        "open": 15535,
+        "high": 15535,
+        "low": 14465,
+        "close": 14791,
+        "volume": 52020000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-21T14:45:00+07:00",
+        "open": 15023,
+        "high": 15023,
+        "low": 14186,
+        "close": 14233,
+        "volume": 17300000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-22T14:45:00+07:00",
+        "open": 14140,
+        "high": 14651,
+        "low": 14140,
+        "close": 14419,
+        "volume": 14220000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-25T14:45:00+07:00",
+        "open": 14558,
+        "high": 14884,
+        "low": 14372,
+        "close": 14419,
+        "volume": 9670000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-26T14:45:00+07:00",
+        "open": 14419,
+        "high": 14837,
+        "low": 14372,
+        "close": 14465,
+        "volume": 11390000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-27T14:45:00+07:00",
+        "open": 14605,
+        "high": 14605,
+        "low": 13907,
+        "close": 14326,
+        "volume": 21450000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-28T14:45:00+07:00",
+        "open": 14372,
+        "high": 14605,
+        "low": 14000,
+        "close": 14000,
+        "volume": 8310000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-05-29T14:45:00+07:00",
+        "open": 13953,
+        "high": 14372,
+        "low": 13674,
+        "close": 14047,
+        "volume": 17920000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-01T14:45:00+07:00",
+        "open": 14140,
+        "high": 14372,
+        "low": 13907,
+        "close": 14186,
+        "volume": 8600000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-02T14:45:00+07:00",
+        "open": 14140,
+        "high": 14279,
+        "low": 13209,
+        "close": 13209,
+        "volume": 28820000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-03T14:45:00+07:00",
+        "open": 12837,
+        "high": 13163,
+        "low": 12326,
+        "close": 12651,
+        "volume": 56430000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-04T14:45:00+07:00",
+        "open": 12791,
+        "high": 13023,
+        "low": 12605,
+        "close": 12884,
+        "volume": 11600000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-05T14:45:00+07:00",
+        "open": 12977,
+        "high": 13023,
+        "low": 12605,
+        "close": 12605,
+        "volume": 10870000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-08T14:45:00+07:00",
+        "open": 12651,
+        "high": 13209,
+        "low": 12605,
+        "close": 12884,
+        "volume": 23450000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-09T14:45:00+07:00",
+        "open": 12977,
+        "high": 12977,
+        "low": 12326,
+        "close": 12326,
+        "volume": 15080000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-10T14:45:00+07:00",
+        "open": 12650,
+        "high": 13200,
+        "low": 12500,
+        "close": 13200,
+        "volume": 10420000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-11T14:45:00+07:00",
+        "open": 13300,
+        "high": 13550,
+        "low": 13000,
+        "close": 13000,
+        "volume": 16610000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-12T14:45:00+07:00",
+        "open": 13250,
+        "high": 13250,
+        "low": 12900,
+        "close": 13000,
+        "volume": 10890000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-15T14:45:00+07:00",
+        "open": 13200,
+        "high": 13400,
+        "low": 13000,
+        "close": 13250,
+        "volume": 11110000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-16T14:45:00+07:00",
+        "open": 13300,
+        "high": 13750,
+        "low": 13150,
+        "close": 13500,
+        "volume": 16410000
+      },
+      {
+        "symbol": "NVL",
+        "timestamp": "2026-06-17T14:45:00+07:00",
+        "open": 13500,
+        "high": 13750,
+        "low": 13350,
+        "close": 13350,
+        "volume": 10900000
+      }
+    ],
+    "LPB": [
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-15T14:45:00+07:00",
+        "open": 42400,
+        "high": 43800,
+        "low": 42000,
+        "close": 43500,
+        "volume": 9200000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-16T14:45:00+07:00",
+        "open": 43800,
+        "high": 45200,
+        "low": 43200,
+        "close": 44800,
+        "volume": 12600000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-17T14:45:00+07:00",
+        "open": 45000,
+        "high": 46800,
+        "low": 44600,
+        "close": 46200,
+        "volume": 15100000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-18T14:45:00+07:00",
+        "open": 46500,
+        "high": 48600,
+        "low": 46100,
+        "close": 48100,
+        "volume": 18800000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-19T14:45:00+07:00",
+        "open": 48400,
+        "high": 49800,
+        "low": 47800,
+        "close": 49200,
+        "volume": 20500000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-22T14:45:00+07:00",
+        "open": 49800,
+        "high": 51000,
+        "low": 49200,
+        "close": 50300,
+        "volume": 23600000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-23T14:45:00+07:00",
+        "open": 52600,
+        "high": 52600,
+        "low": 52600,
+        "close": 52600,
+        "volume": 38400000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-24T14:45:00+07:00",
+        "open": 54200,
+        "high": 55200,
+        "low": 52800,
+        "close": 53600,
+        "volume": 31700000
+      },
+      {
+        "symbol": "LPB",
+        "timestamp": "2026-06-25T14:45:00+07:00",
+        "open": 53800,
+        "high": 55500,
+        "low": 53200,
+        "close": 54800,
+        "volume": 28900000
+      }
+    ]
+  },
+  "historical_news": [
+    {
+      "id": "news-fpt-20260518-0830",
+      "symbols": [
+        "FPT"
+      ],
+      "published_at": "2026-05-18T08:30:00+07:00",
+      "source_name": "Demo Business Wire",
+      "source_url": null,
+      "title": "FPT cong bo them hop dong chuyen doi so tai chau A",
+      "summary": "Thong tin hop dong moi giup nha dau tu ky vong ve tang truong mang cong nghe, nhung thi truong chung van giao dich than trong."
+    },
+    {
+      "id": "news-nvl-20260519-1110",
+      "symbols": [
+        "NVL"
+      ],
+      "published_at": "2026-05-19T11:10:00+07:00",
+      "source_name": "Demo Real Estate News",
+      "source_url": null,
+      "title": "Nha dau tu bat dong san theo doi tien do tai cau truc no",
+      "summary": "Thi truong tiep tuc danh gia kha nang cai thien dong tien va ap luc trai phieu cua nhom bat dong san."
+    },
+    {
+      "id": "news-fpt-20260520-0905",
+      "symbols": [
+        "FPT"
+      ],
+      "published_at": "2026-05-20T09:05:00+07:00",
+      "source_name": "Demo Market News",
+      "source_url": null,
+      "title": "Nhom cong nghe chiu ap luc chot loi sau nhip tang dai",
+      "summary": "Dong tien ngan han giam ty trong o nhom cong nghe, tao ap luc ban ky thuat voi cac co phieu da tang manh truoc do."
+    },
+    {
+      "id": "news-nvl-20260520-1330",
+      "symbols": [
+        "NVL"
+      ],
+      "published_at": "2026-05-20T13:30:00+07:00",
+      "source_name": "Demo Market News",
+      "source_url": null,
+      "title": "Ap luc ban tang o co phieu bat dong san von hoa lon",
+      "summary": "Thanh khoan dot bien trong phien cho thay dong tien ngan han rut nhanh khi nha dau tu lo ngai rui ro tai chinh doanh nghiep."
+    },
+    {
+      "id": "news-fpt-20260527-1015",
+      "symbols": [
+        "FPT"
+      ],
+      "published_at": "2026-05-27T10:15:00+07:00",
+      "source_name": "Demo Research Desk",
+      "source_url": null,
+      "title": "Nhu cau AI va dich vu IT tiep tuc ho tro cau chuyen tang truong FPT",
+      "summary": "Bao cao thi truong nhan dinh nhu cau dich vu AI va IT outsourcing van la dong luc trung han cho co phieu cong nghe."
+    },
+    {
+      "id": "news-nvl-20260602-0935",
+      "symbols": [
+        "NVL"
+      ],
+      "published_at": "2026-06-02T09:35:00+07:00",
+      "source_name": "Demo Exchange Note",
+      "source_url": null,
+      "title": "NVL bien dong manh, thanh khoan tang cao",
+      "summary": "Bien do gia rong kem khoi luong cao phan anh tam ly phong thu khi co phieu tien sat vung ho tro ngan han."
+    },
+    {
+      "id": "news-fpt-20260616-1000",
+      "symbols": [
+        "FPT"
+      ],
+      "published_at": "2026-06-16T10:00:00+07:00",
+      "source_name": "Demo Research Desk",
+      "source_url": null,
+      "title": "FPT dao dong gan vung day ngan han sau chuoi giam",
+      "summary": "Dong tien van than trong voi nhom cong nghe, trong khi nha dau tu ngan han uu tien quan sat vung ho tro."
+    },
+    {
+      "id": "news-nvl-20260616-1045",
+      "symbols": [
+        "NVL"
+      ],
+      "published_at": "2026-06-16T10:45:00+07:00",
+      "source_name": "Demo Market News",
+      "source_url": null,
+      "title": "NVL hoi phuc ngan han sau giai doan thanh khoan cao",
+      "summary": "Co phieu bat dong san co nhip hoi phuc ky thuat, nhung nha dau tu van theo doi rui ro no va dong tien."
+    },
+    {
+      "id": "news-lpb-20260623-1030",
+      "symbols": [
+        "LPB"
+      ],
+      "published_at": "2026-06-23T10:30:00+07:00",
+      "source_name": "CafeF",
+      "source_url": "https://cafef.vn/co-phieu-lpbank-tang-kich-tran-sang-23-6-188260623115034103.chn",
+      "title": "Co phieu LPBank tang kich tran sang 23/6",
+      "summary": "LPB tang kich tran trong boi canh thi truong chu y cau chuyen co dong moi va dong tien vao nhom ngan hang.",
+      "category": "market_reaction",
+      "relevance": "direct"
+    },
+    {
+      "id": "news-lpb-20260623-1615",
+      "symbols": [
+        "LPB"
+      ],
+      "published_at": "2026-06-23T16:15:00+07:00",
+      "source_name": "CafeF",
+      "source_url": "https://cafef.vn/mot-co-phieu-ngan-hang-duoc-thoa-thuan-dot-bien-trong-phien-23-6-hon-7500-ty-dong-duoc-trao-tay-18826062316154226.chn",
+      "title": "LPB xuat hien giao dich thoa thuan dot bien hon 7.500 ty dong",
+      "summary": "Luong co phieu LPB gia tri lon duoc trao tay qua giao dich thoa thuan, lam thi truong chu y den dong tien lon va thay doi co dong.",
+      "category": "block_deal",
+      "relevance": "direct"
+    },
+    {
+      "id": "news-lpb-20260623-2101",
+      "symbols": [
+        "LPB"
+      ],
+      "published_at": "2026-06-23T21:01:00+07:00",
+      "source_name": "CafeF",
+      "source_url": "https://cafef.vn/ngan-hang-chi-68-ty-thuong-nhan-vien-dip-ty-phu-pham-nhat-vuong-la-co-dong-moi-18826062321015522.chn",
+      "title": "LPBank thuong nhan vien dip co co dong moi",
+      "summary": "Tin phi tai chinh ve thuong nhan vien tao them mau sac tam ly tich cuc quanh cau chuyen co dong moi, nhung can xem la yeu to tam ly phu.",
+      "category": "sentiment_non_financial",
+      "relevance": "indirect"
+    },
+    {
+      "id": "news-lpb-20260624-0900",
+      "symbols": [
+        "LPB"
+      ],
+      "published_at": "2026-06-24T09:00:00+07:00",
+      "source_name": "Vietstock",
+      "source_url": "https://en.vietstock.vn/2026/06/pham-nhat-vuong-acquires-near-5-stake-in-lpbank-37-636331.htm",
+      "title": "Pham Nhat Vuong so huu gan 5% von LPBank",
+      "summary": "Thong tin co dong lon moi lam thi truong ky vong ve cau chuyen chien luoc, nhung day la tin sau phien 23/6 nen khong dung de giai thich truoc thoi diem cong bo.",
+      "category": "major_shareholder",
+      "relevance": "direct"
+    }
+  ],
+  "ai_cache": {
+    "FPT|2026-06-03T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "FPT",
+      "timestamp": "2026-06-03T14:45:00+07:00",
+      "sentiment": "panic",
+      "tam_ly_f0": "Hoảng loạn tháo chạy",
+      "nguyen_nhan_3_giay": "Giá trượt mạnh sau nhiều phiên yếu; volume cao làm F0 sợ mất hỗ trợ và bán phòng thủ.",
+      "tu_khoa_nhan_manh": [
+        "trượt mạnh",
+        "volume cao",
+        "bán phòng thủ"
+      ]
+    },
+    "FPT|2026-06-17T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "FPT",
+      "timestamp": "2026-06-17T14:45:00+07:00",
+      "sentiment": "panic",
+      "tam_ly_f0": "Hoảng loạn tháo chạy",
+      "nguyen_nhan_3_giay": "Giá rơi về vùng đáy ngắn hạn quanh 72.x; tin thận trọng khiến bên mua lùi lại, bên bán ép tiếp.",
+      "tu_khoa_nhan_manh": [
+        "vùng đáy",
+        "bên mua lùi",
+        "bên bán ép"
+      ]
+    },
+    "NVL|2026-05-20T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "NVL",
+      "timestamp": "2026-05-20T14:45:00+07:00",
+      "sentiment": "panic",
+      "tam_ly_f0": "Hoảng loạn tháo chạy",
+      "nguyen_nhan_3_giay": "Nến đỏ dài với thanh khoản đột biến; tin áp lực nợ khiến đám đông sợ rủi ro và bán nhanh.",
+      "tu_khoa_nhan_manh": [
+        "nến đỏ dài",
+        "thanh khoản đột biến",
+        "bán nhanh"
+      ]
+    },
+    "NVL|2026-05-28T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "NVL",
+      "timestamp": "2026-05-28T14:45:00+07:00",
+      "sentiment": "neutral",
+      "tam_ly_f0": "Lưỡng lự",
+      "nguyen_nhan_3_giay": "Không có tin mới gần phiên; giá đi ngang, volume thấp, giống giai đoạn tích lũy và cạn cung tạm thời.",
+      "tu_khoa_nhan_manh": [
+        "không có tin mới",
+        "volume thấp",
+        "tích lũy"
+      ]
+    },
+    "NVL|2026-06-03T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "NVL",
+      "timestamp": "2026-06-03T14:45:00+07:00",
+      "sentiment": "panic",
+      "tam_ly_f0": "Hoảng loạn tháo chạy",
+      "nguyen_nhan_3_giay": "Giá thủng hỗ trợ kèm volume rất lớn; nhà đầu tư phòng thủ vì lo cổ phiếu còn bị xả tiếp.",
+      "tu_khoa_nhan_manh": [
+        "thủng hỗ trợ",
+        "volume rất lớn",
+        "phòng thủ"
+      ]
+    },
+    "NVL|2026-06-17T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "NVL",
+      "timestamp": "2026-06-17T14:45:00+07:00",
+      "sentiment": "neutral",
+      "tam_ly_f0": "Lưỡng lự",
+      "nguyen_nhan_3_giay": "Giá hồi nhưng chưa bứt hẳn; dòng tiền vẫn dè chừng vì câu chuyện nợ và thanh khoản trước đó.",
+      "tu_khoa_nhan_manh": [
+        "giá hồi",
+        "chưa bứt",
+        "dè chừng"
+      ]
+    },
+    "LPB|2026-06-23T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "LPB",
+      "timestamp": "2026-06-23T14:45:00+07:00",
+      "sentiment": "fomo",
+      "tam_ly_f0": "FOMO theo co dong moi",
+      "nguyen_nhan_3_giay": "LPB tang tran khi thi truong chu y cau chuyen co dong moi va dong tien vao nhom ngan hang; F0 de mua duoi vi so lo song.",
+      "tu_khoa_nhan_manh": [
+        "tang tran",
+        "co dong moi",
+        "mua duoi"
+      ]
+    },
+    "LPB|2026-06-24T14:45:00+07:00|demo-2026-06|f0-cause-v1": {
+      "symbol": "LPB",
+      "timestamp": "2026-06-24T14:45:00+07:00",
+      "sentiment": "fomo",
+      "tam_ly_f0": "Dong tien lon theo tin moi",
+      "nguyen_nhan_3_giay": "Sau tin giao dich thoa thuan lon va co dong moi, LPB tiep tuc hut chu y; gia rung lac nhung dong tien van ky vong cau chuyen moi.",
+      "tu_khoa_nhan_manh": [
+        "giao dich thoa thuan",
+        "co dong lon",
+        "dong tien lon"
+      ]
+    }
+  }
+}

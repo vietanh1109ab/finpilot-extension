@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cài đặt FinPilot</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", sans-serif;
+        --bg: #06101c;
+        --panel: #0e1b2b;
+        --panel-strong: #13243a;
+        --line: rgba(148, 163, 184, 0.24);
+        --text: #eef5ff;
+        --muted: #9fb0c5;
+        --green: #38d58a;
+        --amber: #f6c85f;
+        --red: #ff7b7b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(56, 213, 138, 0.12), transparent 28rem),
+          radial-gradient(circle at 88% 90%, rgba(44, 123, 229, 0.14), transparent 32rem),
+          var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 32px 18px;
+      }
+
+      main {
+        display: grid;
+        gap: 18px;
+        margin: 0 auto;
+        max-width: 760px;
+      }
+
+      header,
+      section,
+      aside {
+        background: linear-gradient(145deg, rgba(19, 36, 58, 0.96), rgba(10, 24, 40, 0.96));
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.3);
+        padding: 22px;
+      }
+
+      header {
+        overflow: hidden;
+        position: relative;
+      }
+
+      header::after {
+        background: var(--green);
+        border-radius: 999px;
+        content: "";
+        height: 5px;
+        left: 22px;
+        position: absolute;
+        top: 0;
+        width: 84px;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(24px, 5vw, 34px);
+        letter-spacing: -0.04em;
+      }
+
+      h2 {
+        font-size: 17px;
+      }
+
+      p,
+      small {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      header p,
+      .section-head p {
+        margin: 6px 0 0;
+      }
+
+      .section-head {
+        margin-bottom: 18px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.025em;
+      }
+
+      label.full {
+        grid-column: 1 / -1;
+      }
+
+      input,
+      select {
+        background: rgba(4, 14, 26, 0.82);
+        border: 1px solid rgba(148, 163, 184, 0.32);
+        border-radius: 11px;
+        color: var(--text);
+        font: inherit;
+        min-width: 0;
+        outline: none;
+        padding: 12px;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(56, 213, 138, 0.13);
+      }
+
+      .toggle-row {
+        align-items: center;
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .toggle-row input {
+        accent-color: var(--green);
+        height: 18px;
+        width: 18px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      button {
+        background: rgba(148, 163, 184, 0.14);
+        border: 1px solid transparent;
+        border-radius: 999px;
+        color: #dbeafe;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 800;
+        padding: 10px 15px;
+      }
+
+      button.primary {
+        background: var(--green);
+        color: #03140c;
+      }
+
+      button.danger {
+        background: rgba(255, 123, 123, 0.12);
+        border-color: rgba(255, 123, 123, 0.36);
+        color: #ffd7d7;
+      }
+
+      .hidden-file {
+        display: none;
+      }
+
+      button:hover:not(:disabled) {
+        border-color: rgba(255, 255, 255, 0.24);
+        transform: translateY(-1px);
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.55;
+      }
+
+      button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #7dd3b0; outline-offset: 3px; }
+      button { min-height: 44px; border-radius: 8px; }
+      header, section { background: #121b25; box-shadow: none; border-radius: 12px; }
+      body { background: #0b1017; }
+      label { font-size: 13px; }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+      .status {
+        color: var(--green);
+        font-size: 13px;
+        min-height: 20px;
+        margin-top: 13px;
+      }
+
+      .status[data-state="error"] {
+        color: var(--red);
+      }
+
+      .status[data-state="pending"] {
+        color: var(--amber);
+      }
+
+      aside {
+        font-size: 13px;
+      }
+
+      aside strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      aside p {
+        margin: 0;
+      }
+
+      @media (max-width: 620px) {
+        body {
+          padding: 18px 12px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        label.full {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Cài đặt FinPilot</h1>
+        <p>Kết nối AI, nhận email cảnh báo và quản lý dữ liệu trong trình duyệt này.</p>
+      </header>
+
+      <section aria-labelledby="ai-title">
+        <div class="section-head">
+          <h2 id="ai-title">Kết nối AI</h2>
+          <p>API key chỉ lưu trong Chrome/Brave profile hiện tại.</p>
+        </div>
+        <label class="toggle-row">
+          <input id="consent-ai" type="checkbox">
+          Cho phép gửi câu hỏi và dữ liệu phân tích đã chọn tới dịch vụ AI
+        </label>
+        <label>
+          AI API key
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Dán key tại đây">
+        </label>
+        <div class="actions">
+          <button id="ai-save" class="primary" type="button">Lưu và kiểm tra</button>
+          <button id="ai-test" type="button">Kiểm tra key đã lưu</button>
+          <button id="ai-clear" type="button">Xóa key</button>
+        </div>
+        <div id="ai-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="news-title">
+        <div class="section-head">
+          <h2 id="news-title">Bối cảnh tin tức</h2>
+          <p>Chỉ truy vấn CafeF khi bạn bật cho phép và cấp quyền truy cập.</p>
+        </div>
+        <label class="toggle-row">
+          <input id="consent-news" type="checkbox">
+          Cho phép truy vấn CafeF để bổ sung bối cảnh tin tức
+        </label>
+        <div id="news-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="alert-title">
+        <div class="section-head">
+          <h2 id="alert-title">Email cảnh báo</h2>
+          <p>Thiết lập theo ba bước dưới đây. Cảnh báo trong FinPilot vẫn dùng được khi chưa kết nối email.</p>
+        </div>
+        <label class="toggle-row">
+          <input id="alert-enabled" type="checkbox">
+          Bật gửi email cảnh báo
+        </label>
+        <label class="toggle-row">
+          <input id="consent-email" type="checkbox">
+          Cho phép gửi sự kiện cảnh báo tới Google Apps Script đã cấu hình
+        </label>
+        <h3>1. Chọn mã và người nhận</h3>
+        <div class="grid">
+          <label>
+            Mã nhận cảnh báo
+            <input id="alert-watchlist" type="text" autocomplete="off" placeholder="FPT, ACB, LPB">
+          </label>
+          <label>
+            Chế độ gửi
+            <select id="alert-mode">
+              <option value="smart">Thông minh, gom 5 phút</option>
+              <option value="immediate">Gửi ngay</option>
+              <option value="in_app">Chỉ trong ứng dụng</option>
+            </select>
+          </label>
+          <label>
+            Email nhận
+            <input id="alert-email" type="email" autocomplete="email" placeholder="tenban@gmail.com">
+          </label>
+          <label>
+            Mã bảo vệ kết nối
+            <input id="alert-secret" type="password" autocomplete="off" placeholder="Ít nhất 8 ký tự">
+          </label>
+          <label class="full">
+            Địa chỉ gửi email (Google Apps Script)
+            <input id="alert-webhook" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+          </label>
+        </div>
+        <p>2. Dán địa chỉ triển khai Google Apps Script kết thúc bằng /exec và mã bảo vệ đã đặt trong script.</p>
+        <p>3. Lưu cấu hình, sau đó gửi email thử để kiểm tra.</p>
+        <div class="actions">
+          <button id="alert-save" class="primary" type="button">Lưu cấu hình</button>
+          <button id="alert-test" type="button">Gửi email thử</button>
+        </div>
+        <div id="alert-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="market-data-title">
+        <div class="section-head">
+          <h2 id="market-data-title">Nguồn dữ liệu thử nghiệm</h2>
+          <p>Mặc định dùng SSI iBoard. DNSE chỉ dùng cho kiểm thử Phase 1: đọc OHLC lịch sử, không giao dịch, không đọc tài khoản.</p>
+        </div>
+        <label>
+          Nguồn dữ liệu
+          <select id="market-provider">
+            <option value="ssi">SSI iBoard (mặc định)</option>
+            <option value="dnse">DNSE OpenAPI (thử nghiệm)</option>
+          </select>
+        </label>
+        <label class="toggle-row">
+          <input id="dnse-opt-in" type="checkbox">
+          Tôi hiểu DNSE là bản thử nghiệm, chưa dùng cho phát hành closed beta
+        </label>
+        <label>
+          DNSE API key
+          <input id="dnse-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Chỉ nhập khi kiểm thử">
+        </label>
+        <label>
+          DNSE API secret
+          <input id="dnse-api-secret" type="password" autocomplete="new-password" spellcheck="false" placeholder="Chỉ nhập khi kiểm thử">
+        </label>
+        <p>Key và secret chỉ lưu trong <code>chrome.storage.session</code> của phiên trình duyệt này; chỉ service worker và trang cài đặt đọc được, content script trên iBoard không đọc được. Xoá khi ngừng kiểm thử.</p>
+        <div class="actions">
+          <button id="dnse-save" class="primary" type="button">Lưu cấu hình DNSE</button>
+          <button id="dnse-test" type="button">Kiểm tra kết nối DNSE</button>
+          <button id="dnse-clear" type="button">Xoá key DNSE</button>
+        </div>
+        <div id="dnse-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="backup-title">
+        <div class="section-head">
+          <h2 id="backup-title">Sao lưu và khôi phục</h2>
+          <p>File JSON chứa setup, hậu kiểm, lịch sử, Arena và lựa chọn giao diện; không chứa secret.</p>
+        </div>
+        <div class="actions">
+          <button id="data-export" type="button">Xuất backup an toàn</button>
+          <button id="data-import" type="button">Khôi phục từ JSON</button>
+          <button id="data-clear" class="danger" type="button">Xóa toàn bộ dữ liệu FinPilot</button>
+          <input id="data-file" class="hidden-file" type="file" accept="application/json,.json">
+        </div>
+        <div id="data-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+    </main>
+    <script src="radar-engine.js"></script>
+    <script src="setup-plan-engine.js"></script>
+    <script src="setup-review-engine.js"></script>
+    <script src="setup-quality-engine.js"></script>
+    <script src="privacy-engine.js"></script>
+    <script src="storage-backup-engine.js"></script>
+    <script src="dnse-market-data.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

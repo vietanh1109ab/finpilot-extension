@@ -1,0 +1,16 @@
+{
+  "name": "finpilot-extension",
+  "version": "0.13.2",
+  "private": true,
+  "description": "Local-first Chrome/Brave extension for decision journaling on SSI iBoard.",
+  "scripts": {
+    "check:syntax": "node tools/check-syntax.js",
+    "test:regression": "node tools/run-regressions.js",
+    "test": "npm run check:syntax && npm run test:regression",
+    "release:check": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-release.ps1",
+    "release:package": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/package-closed-beta.ps1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

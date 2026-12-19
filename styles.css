@@ -1,0 +1,7229 @@
+#finpilot-extension-root {
+  --fp-bg: rgba(8, 14, 25, 0.68);
+  --fp-border: rgba(255, 255, 255, 0.14);
+  --fp-text: #f7fafc;
+  --fp-muted: rgba(247, 250, 252, 0.68);
+  --fp-soft: rgba(255, 255, 255, 0.1);
+  --fp-green: #22c55e;
+  --fp-red: #ef4444;
+  --fp-yellow: #facc15;
+  --fp-shadow: 0 18px 56px rgba(0, 0, 0, 0.32);
+  color: var(--fp-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+}
+
+#finpilot-extension-root * {
+  box-sizing: border-box;
+}
+
+#finpilot-extension-root button {
+  font: inherit;
+  letter-spacing: 0;
+}
+
+#finpilot-extension-root .fp-toolbar {
+  align-items: center;
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+  position: fixed;
+  right: 82px;
+}
+
+#finpilot-extension-root[data-docked="true"] .fp-toolbar {
+  bottom: auto;
+  right: var(--fp-toolbar-right, 18px);
+  top: var(--fp-toolbar-top, 86px);
+}
+
+#finpilot-extension-root .fp-toggle {
+  align-items: center;
+  background: rgba(10, 17, 30, 0.74);
+  border: 1px solid var(--fp-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+  color: var(--fp-text);
+  cursor: pointer;
+  display: inline-flex;
+  height: 38px;
+  justify-content: center;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-source-badge {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+  color: rgba(247, 250, 252, 0.82);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 900;
+  height: 30px;
+  justify-content: center;
+  min-width: 72px;
+  padding: 0 10px;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-settings-button {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  color: rgba(247, 250, 252, 0.8);
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  padding: 0;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  width: 30px;
+}
+
+#finpilot-extension-root .fp-settings-button:hover {
+  background: rgba(30, 41, 59, 0.96);
+  border-color: rgba(34, 197, 94, 0.48);
+  color: #bbf7d0;
+  transform: translateY(-1px);
+}
+
+#finpilot-extension-root .fp-settings-button svg,
+#finpilot-extension-root .fp-settings-visibility svg {
+  fill: none;
+  height: 15px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 15px;
+}
+
+#finpilot-extension-root .fp-settings-panel {
+  backdrop-filter: blur(18px);
+  background: rgba(8, 15, 27, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  bottom: 66px;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.42);
+  color: var(--fp-text);
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  pointer-events: auto;
+  position: fixed;
+  right: 82px;
+  width: min(326px, calc(100vw - 24px));
+}
+
+#finpilot-extension-root[data-docked="true"] .fp-settings-panel {
+  bottom: auto;
+  right: var(--fp-toolbar-right, 18px);
+  top: calc(var(--fp-toolbar-top, 86px) + 44px);
+}
+
+#finpilot-extension-root .fp-settings-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-settings-header > div {
+  display: grid;
+  gap: 2px;
+}
+
+#finpilot-extension-root .fp-settings-header strong {
+  font-size: 14px;
+}
+
+#finpilot-extension-root .fp-settings-header span,
+#finpilot-extension-root .fp-settings-field > span {
+  color: var(--fp-muted);
+  font-size: 11px;
+}
+
+#finpilot-extension-root .fp-settings-close {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: var(--fp-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 17px;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+}
+
+#finpilot-extension-root .fp-settings-field {
+  display: grid;
+  gap: 7px;
+}
+
+#finpilot-extension-root .fp-settings-input-wrap {
+  position: relative;
+}
+
+#finpilot-extension-root .fp-settings-key {
+  background: rgba(2, 8, 18, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 7px;
+  color: var(--fp-text);
+  font-size: 13px;
+  height: 40px;
+  outline: none;
+  padding: 0 42px 0 11px;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-settings-key:focus {
+  border-color: rgba(34, 197, 94, 0.72);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+#finpilot-extension-root .fp-settings-visibility {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--fp-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 34px;
+}
+
+#finpilot-extension-root .fp-settings-status {
+  align-items: center;
+  color: var(--fp-muted);
+  display: flex;
+  font-size: 11px;
+  min-height: 18px;
+}
+
+#finpilot-extension-root .fp-settings-status::before {
+  background: #64748b;
+  border-radius: 50%;
+  content: "";
+  height: 7px;
+  margin-right: 7px;
+  width: 7px;
+}
+
+#finpilot-extension-root .fp-settings-status[data-state="connected"] {
+  color: #bbf7d0;
+}
+
+#finpilot-extension-root .fp-settings-status[data-state="connected"]::before {
+  background: var(--fp-green);
+}
+
+#finpilot-extension-root .fp-settings-status[data-state="pending"]::before {
+  animation: fp-ai-pulse 1.2s infinite;
+  background: var(--fp-yellow);
+}
+
+#finpilot-extension-root .fp-settings-status[data-state="error"] {
+  color: #fecaca;
+}
+
+#finpilot-extension-root .fp-settings-status[data-state="error"]::before {
+  background: var(--fp-red);
+}
+
+#finpilot-extension-root .fp-settings-actions {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1.5fr;
+}
+
+#finpilot-extension-root .fp-settings-actions button {
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  height: 36px;
+  padding: 0 10px;
+}
+
+#finpilot-extension-root .fp-settings-clear {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #dbeafe;
+}
+
+#finpilot-extension-root .fp-settings-save {
+  background: var(--fp-green);
+  border: 1px solid rgba(34, 197, 94, 0.7);
+  color: #04140a;
+}
+
+#finpilot-extension-root .fp-settings-save:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+#finpilot-extension-root .fp-source-badge:hover {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(250, 204, 21, 0.45);
+  transform: translateY(-1px);
+}
+
+#finpilot-extension-root .fp-source-badge[data-source="tv-memory"],
+#finpilot-extension-root .fp-source-badge[data-source="ai"] {
+  border-color: rgba(34, 197, 94, 0.32);
+  color: #bbf7d0;
+}
+
+#finpilot-extension-root .fp-source-badge[data-source="error"] {
+  border-color: rgba(239, 68, 68, 0.42);
+  color: #fecaca;
+}
+
+#finpilot-extension-root .fp-source-badge {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.32);
+  color: #fde68a;
+}
+
+#finpilot-extension-root .fp-toggle {
+  border-radius: 999px;
+  gap: 8px;
+  padding: 0 9px 0 8px;
+}
+
+#finpilot-extension-root .fp-toggle:hover {
+  background: rgba(16, 25, 42, 0.9);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+#finpilot-extension-root .fp-toggle-mark {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: #e5eefb;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 800;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+#finpilot-extension-root .fp-toggle-label {
+  font-size: 12px;
+  font-weight: 820;
+}
+
+#finpilot-extension-root .fp-toggle-state {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: var(--fp-muted);
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 6px;
+}
+
+#finpilot-extension-root[data-enabled="true"] .fp-toggle {
+  background: rgba(4, 47, 46, 0.84);
+  border-color: rgba(34, 197, 94, 0.46);
+  box-shadow: 0 12px 38px rgba(34, 197, 94, 0.18);
+}
+
+#finpilot-extension-root[data-enabled="true"] .fp-toggle-mark {
+  background: var(--fp-green);
+  color: #052e1b;
+}
+
+#finpilot-extension-root[data-enabled="true"] .fp-toggle-state {
+  background: rgba(34, 197, 94, 0.18);
+  color: #bbf7d0;
+}
+
+#finpilot-extension-root[data-capture-locked="true"] .fp-toggle {
+  border-color: rgba(250, 204, 21, 0.72);
+  box-shadow: 0 12px 38px rgba(250, 204, 21, 0.16);
+}
+
+#finpilot-extension-root .fp-chat-fab {
+  align-items: center;
+  background: linear-gradient(135deg, #facc15 0%, #22c55e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  bottom: 18px;
+  box-shadow: 0 16px 42px rgba(34, 197, 94, 0.28), 0 8px 28px rgba(0, 0, 0, 0.35);
+  color: #06121f;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 950;
+  height: 52px;
+  justify-content: center;
+  pointer-events: auto;
+  position: fixed;
+  right: 18px;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  width: 52px;
+}
+
+#finpilot-extension-root .fp-chat-fab:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+#finpilot-extension-root .fp-debug-panel {
+  backdrop-filter: blur(18px) saturate(145%);
+  background: rgba(8, 14, 25, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: var(--fp-shadow);
+  color: var(--fp-text);
+  pointer-events: auto;
+  position: fixed;
+  right: 18px;
+  top: 82px;
+  width: min(320px, calc(100vw - 28px));
+}
+
+#finpilot-extension-root .fp-debug-header {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+#finpilot-extension-root .fp-debug-title {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-debug-subtitle {
+  color: var(--fp-muted);
+  font-size: 10px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+#finpilot-extension-root .fp-debug-close {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: var(--fp-text);
+  cursor: pointer;
+  display: inline-flex;
+  height: 26px;
+  justify-content: center;
+  width: 26px;
+}
+
+#finpilot-extension-root .fp-debug-grid {
+  display: grid;
+  font-size: 11px;
+  gap: 8px 12px;
+  grid-template-columns: auto 1fr;
+  padding: 12px;
+}
+
+#finpilot-extension-root .fp-debug-grid span {
+  color: var(--fp-muted);
+}
+
+#finpilot-extension-root .fp-debug-grid strong {
+  color: var(--fp-text);
+  font-weight: 820;
+  overflow-wrap: anywhere;
+}
+
+#finpilot-extension-root .fp-toast {
+  backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 12px;
+  bottom: 86px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+  color: var(--fp-text);
+  display: grid;
+  gap: 3px;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 10px 12px;
+  pointer-events: none;
+  position: fixed;
+  right: 18px;
+}
+
+#finpilot-extension-root .fp-toast strong {
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-toast span {
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  backdrop-filter: blur(18px) saturate(145%);
+  background:
+    linear-gradient(180deg, rgba(9, 18, 31, 0.98), rgba(8, 13, 24, 0.96)),
+    rgba(8, 14, 25, 0.96);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  border-radius: 16px;
+  bottom: 82px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(15, 23, 42, 0.78);
+  color: var(--fp-text);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: min(580px, calc(100vh - 108px));
+  overflow: hidden;
+  pointer-events: auto;
+  position: fixed;
+  right: 18px;
+  width: min(360px, calc(100vw - 28px));
+}
+
+#finpilot-extension-root .fp-chat-header {
+  align-items: flex-start;
+  background: linear-gradient(135deg, rgba(5, 18, 29, 0.96), rgba(6, 36, 32, 0.88));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 14px 14px 11px;
+}
+
+#finpilot-extension-root .fp-chat-header-main {
+  min-width: 0;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-chat-title-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+#finpilot-extension-root .fp-chat-title {
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-chat-subrow {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  color: var(--fp-muted);
+  font-size: 11px;
+  margin-top: 0;
+}
+
+#finpilot-extension-root .fp-chat-memory {
+  align-items: center;
+  color: rgba(247, 250, 252, 0.72);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 10px;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+#finpilot-extension-root .fp-chat-memory span {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+
+#finpilot-extension-root .fp-chat-memory-clear {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--fp-muted);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 8px;
+}
+
+#finpilot-extension-root .fp-chat-tools {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 9px 12px;
+}
+
+#finpilot-extension-root .fp-chat-mode-inline {
+  align-items: center;
+  display: inline-flex;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-chat-mode-group {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  display: inline-flex;
+  padding: 2px;
+}
+
+#finpilot-extension-root .fp-chat-history-toggle {
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.24);
+  border-radius: 999px;
+  color: #fde68a;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1;
+  margin-top: 0;
+  padding: 5px 8px;
+  text-decoration: none;
+}
+
+#finpilot-extension-root .fp-chat-history-toggle.fp-active {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: rgba(250, 204, 21, 0.42);
+  color: #fef3c7;
+}
+
+#finpilot-extension-root .fp-chat-mode,
+#finpilot-extension-root .fp-watchlist-scan {
+  border: 0;
+  border-radius: 999px;
+  color: rgba(226, 232, 240, 0.8);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 900;
+  height: 25px;
+  padding: 0 9px;
+}
+
+#finpilot-extension-root .fp-chat-mode {
+  background: transparent;
+}
+
+#finpilot-extension-root .fp-chat-mode.fp-active {
+  background: rgba(34, 197, 94, 0.24);
+  color: #dcfce7;
+}
+
+#finpilot-extension-root .fp-watchlist-scan {
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  color: #fde68a;
+}
+
+#finpilot-extension-root .fp-chat-history {
+  backdrop-filter: blur(16px) saturate(145%);
+  background: rgba(6, 12, 24, 0.96);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+  display: grid;
+  gap: 8px;
+  left: 12px;
+  margin-top: 0;
+  max-height: min(330px, calc(100% - 168px));
+  overflow: hidden;
+  padding: 10px 12px 11px;
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  top: 76px;
+  z-index: 3;
+}
+
+#finpilot-extension-root .fp-chat-history-placeholder {
+  height: 0;
+  overflow: hidden;
+}
+
+#finpilot-extension-root .fp-chat-history-title {
+  display: none;
+}
+
+#finpilot-extension-root .fp-chat-history-list {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 1fr;
+  max-height: min(300px, calc(100vh - 260px));
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+#finpilot-extension-root .fp-chat-history-item {
+  align-items: flex-start;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 13px;
+  color: rgba(248, 250, 252, 0.9);
+  cursor: pointer;
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+  min-height: 70px;
+  padding: 10px;
+  text-align: left;
+}
+
+#finpilot-extension-root .fp-chat-history-item:hover {
+  background: rgba(20, 32, 51, 0.88);
+  border-color: rgba(250, 204, 21, 0.28);
+}
+
+#finpilot-extension-root .fp-history-dot {
+  background: linear-gradient(180deg, #facc15, #22c55e);
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
+  flex: 0 0 auto;
+  height: 34px;
+  margin-top: 2px;
+  width: 4px;
+}
+
+#finpilot-extension-root .fp-history-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-chat-history-item strong {
+  font-size: 11px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+#finpilot-extension-root .fp-chat-history-item span {
+  color: var(--fp-muted);
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+#finpilot-extension-root .fp-chat-history-item em {
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+#finpilot-extension-root .fp-chat-close {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  color: var(--fp-text);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 15px;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 12px 10px;
+  user-select: text;
+}
+
+#finpilot-extension-root .fp-chat-empty {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--fp-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 12px;
+}
+
+#finpilot-extension-root .fp-chat-empty-title {
+  color: var(--fp-text);
+  font-size: 13px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+#finpilot-extension-root .fp-chat-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+#finpilot-extension-root .fp-chat-example {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--fp-text);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 9px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 94%;
+}
+
+#finpilot-extension-root .fp-chat-message > span {
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+  padding: 9px 10px;
+  white-space: normal;
+  word-break: break-word;
+  user-select: text;
+}
+
+#finpilot-extension-root .fp-glossary-term {
+  border-bottom: 1px dotted rgba(34, 211, 238, 0.9);
+  color: #7dd3fc;
+  cursor: help;
+  font-weight: 820;
+  text-decoration: none;
+}
+
+#finpilot-extension-root .fp-glossary-term:hover {
+  color: #bae6fd;
+}
+
+#finpilot-extension-root .fp-lookup-button {
+  background: rgba(14, 165, 233, 0.96);
+  border: 1px solid rgba(186, 230, 253, 0.7);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.28);
+  color: #eff6ff;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 10px;
+  pointer-events: auto;
+  position: fixed;
+  z-index: 2147483647;
+}
+
+#finpilot-extension-root .fp-glossary-popover {
+  backdrop-filter: blur(18px) saturate(145%);
+  background: rgba(8, 14, 25, 0.94);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-radius: 12px;
+  box-shadow: var(--fp-shadow);
+  color: var(--fp-text);
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: min(292px, calc(100vw - 24px));
+  padding: 12px;
+  pointer-events: auto;
+  position: fixed;
+  width: 292px;
+  z-index: 2147483646;
+  user-select: text;
+}
+
+#finpilot-extension-root .fp-glossary-head {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-glossary-head strong {
+  color: #bae6fd;
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-glossary-source {
+  color: var(--fp-muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+#finpilot-extension-root .fp-glossary-popover p {
+  margin: 8px 0 0;
+}
+
+#finpilot-extension-root .fp-glossary-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: var(--fp-text);
+  cursor: pointer;
+  font-weight: 900;
+  height: 22px;
+  line-height: 1;
+  width: 22px;
+}
+
+#finpilot-extension-root .fp-chat-user {
+  align-self: flex-end;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: rgba(34, 197, 94, 0.22);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+#finpilot-extension-root .fp-chat-assistant {
+  align-self: flex-start;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+#finpilot-extension-root .fp-source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 0;
+  padding: 0 3px;
+}
+
+#finpilot-extension-root .fp-source-chips span {
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  border-radius: 999px;
+  color: rgba(186, 230, 253, 0.92);
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1;
+  padding: 4px 6px;
+}
+
+#finpilot-extension-root .fp-prediction-cards {
+  backdrop-filter: blur(14px) saturate(130%);
+  background:
+    linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(2, 6, 23, 0.66)),
+    radial-gradient(circle at 15% 0%, rgba(250, 204, 21, 0.12), transparent 34%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  display: grid;
+  gap: 8px;
+  margin: 0 0 7px;
+  max-width: 360px;
+  padding: 9px;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-prediction-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  min-height: 18px;
+}
+
+#finpilot-extension-root .fp-prediction-head span {
+  color: rgba(248, 250, 252, 0.92);
+  font-size: 11px;
+  font-weight: 950;
+}
+
+#finpilot-extension-root .fp-prediction-head em {
+  background: rgba(250, 204, 21, 0.13);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  border-radius: 999px;
+  color: rgba(254, 240, 138, 0.92);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 850;
+  padding: 2px 7px;
+}
+
+#finpilot-extension-root .fp-prediction-grid {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: 1fr 1fr;
+}
+
+#finpilot-extension-root .fp-prediction-card {
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 11px;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-prediction-card::before {
+  border-radius: 999px;
+  content: "";
+  height: 5px;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 5px;
+}
+
+#finpilot-extension-root .fp-prediction-card.fp-featured {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(255, 255, 255, 0.07));
+  grid-column: 1 / -1;
+  padding: 9px;
+}
+
+#finpilot-extension-root .fp-prediction-card.fp-neutral {
+  border-color: rgba(250, 204, 21, 0.28);
+}
+
+#finpilot-extension-root .fp-prediction-card.fp-neutral::before {
+  background: #facc15;
+}
+
+#finpilot-extension-root .fp-prediction-card.fp-bull {
+  border-color: rgba(34, 211, 238, 0.26);
+}
+
+#finpilot-extension-root .fp-prediction-card.fp-bull::before {
+  background: #22d3ee;
+}
+
+#finpilot-extension-root .fp-prediction-card.fp-bear {
+  border-color: rgba(251, 113, 133, 0.28);
+}
+
+#finpilot-extension-root .fp-prediction-card.fp-bear::before {
+  background: #fb7185;
+}
+
+#finpilot-extension-root .fp-prediction-label {
+  color: rgba(226, 232, 240, 0.62);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-prediction-card strong {
+  color: var(--fp-text);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.25;
+  padding-right: 10px;
+}
+
+#finpilot-extension-root .fp-prediction-card p {
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 11px;
+  line-height: 1.35;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
+}
+
+#finpilot-extension-root .fp-prediction-levels {
+  background: rgba(2, 6, 23, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 5px 8px;
+  width: fit-content;
+}
+
+#finpilot-extension-root .fp-chat-meta {
+  color: var(--fp-muted);
+  font-size: 10px;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+#finpilot-extension-root .fp-chat-actions {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+#finpilot-extension-root .fp-chat-copy,
+#finpilot-extension-root .fp-chat-evidence {
+  align-items: center;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  color: rgba(247, 250, 252, 0.72);
+  cursor: pointer;
+  display: inline-flex;
+  height: 26px;
+  justify-content: center;
+  margin-top: 5px;
+  padding: 0;
+  width: 26px;
+}
+
+#finpilot-extension-root .fp-chat-evidence span {
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#finpilot-extension-root .fp-chat-evidence {
+  gap: 4px;
+  padding: 0 7px;
+  width: auto;
+}
+
+#finpilot-extension-root .fp-chat-copy:hover,
+#finpilot-extension-root .fp-chat-evidence:hover,
+#finpilot-extension-root .fp-chat-evidence.fp-active {
+  background: rgba(125, 211, 252, 0.15);
+  border-color: rgba(125, 211, 252, 0.35);
+  color: #bae6fd;
+}
+
+#finpilot-extension-root .fp-widget-copy {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  color: rgba(247, 250, 252, 0.72);
+  cursor: pointer;
+  display: inline-flex;
+  height: 26px;
+  justify-content: center;
+  padding: 0;
+  width: 26px;
+}
+
+#finpilot-extension-root .fp-widget-copy:hover {
+  background: rgba(125, 211, 252, 0.15);
+  border-color: rgba(125, 211, 252, 0.35);
+  color: #bae6fd;
+}
+
+#finpilot-extension-root .fp-chat-copy svg,
+#finpilot-extension-root .fp-chat-evidence svg,
+#finpilot-extension-root .fp-widget-copy svg {
+  fill: none;
+  height: 14px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 14px;
+}
+
+#finpilot-extension-root .fp-chat-copy.fp-copied,
+#finpilot-extension-root .fp-chat-evidence.fp-copied,
+#finpilot-extension-root .fp-widget-copy.fp-copied {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.34);
+  color: #86efac;
+}
+
+#finpilot-extension-root .fp-chat-evidence-panel {
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 12px;
+  color: var(--fp-text);
+  max-width: min(100%, 360px);
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-evidence-attribution {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(15, 23, 42, 0.74));
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  border-radius: 10px;
+  display: grid;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 9px;
+}
+
+#finpilot-extension-root .fp-evidence-attribution div {
+  align-items: start;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 76px 1fr;
+}
+
+#finpilot-extension-root .fp-evidence-attribution span {
+  color: rgba(148, 163, 184, 0.95);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+#finpilot-extension-root .fp-evidence-attribution strong {
+  color: rgba(248, 250, 252, 0.96);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#finpilot-extension-root .fp-evidence-attribution p {
+  color: rgba(203, 213, 225, 0.9);
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 1px 0 0;
+}
+
+#finpilot-extension-root .fp-evidence-label {
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 11px;
+  font-weight: 850;
+  margin-bottom: 7px;
+}
+
+#finpilot-extension-root .fp-evidence-news {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+#finpilot-extension-root .fp-evidence-news p {
+  color: var(--fp-muted);
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-evidence-link {
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  border-radius: 9px;
+  color: var(--fp-text);
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  text-align: left;
+}
+
+#finpilot-extension-root .fp-evidence-link:hover {
+  background: rgba(14, 165, 233, 0.16);
+  border-color: rgba(125, 211, 252, 0.4);
+}
+
+#finpilot-extension-root .fp-evidence-link span,
+#finpilot-extension-root .fp-evidence-link small {
+  color: var(--fp-muted);
+  font-size: 10px;
+}
+
+#finpilot-extension-root .fp-evidence-link strong {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#finpilot-extension-root .fp-evidence-summary {
+  display: grid;
+  gap: 6px;
+}
+
+#finpilot-extension-root .fp-evidence-row {
+  align-items: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 84px 1fr;
+  padding-top: 6px;
+}
+
+#finpilot-extension-root .fp-evidence-row span {
+  color: var(--fp-muted);
+  font-size: 10px;
+}
+
+#finpilot-extension-root .fp-evidence-row strong {
+  color: rgba(247, 250, 252, 0.9);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+#finpilot-extension-root .fp-chat-input-data {
+  background: rgba(2, 6, 23, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  color: rgba(226, 232, 240, 0.88);
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 10px;
+  line-height: 1.45;
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: 9px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#finpilot-extension-root .fp-chat-form {
+  align-items: flex-end;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: var(--fp-text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  max-height: 92px;
+  min-height: 42px;
+  outline: none;
+  padding: 9px 10px;
+  resize: none;
+}
+
+#finpilot-extension-root .fp-chat-input:focus {
+  border-color: rgba(250, 204, 21, 0.62);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.12);
+}
+
+#finpilot-extension-root .fp-chat-send {
+  background: #facc15;
+  border: 0;
+  border-radius: 12px;
+  color: #111827;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 900;
+  min-height: 42px;
+  padding: 0 14px;
+}
+
+#finpilot-extension-root .fp-chat-send:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+#finpilot-extension-root[data-capture-locked="true"] .fp-toggle-mark {
+  background: var(--fp-yellow);
+  color: #1f1300;
+}
+
+#finpilot-extension-root[data-capture-locked="true"] .fp-toggle-state {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fef08a;
+}
+
+#finpilot-extension-root .fp-chart-overlay {
+  background: transparent;
+  border: 0;
+  cursor: crosshair;
+  pointer-events: auto;
+  position: fixed;
+}
+
+#finpilot-extension-root .fp-cluster-selection {
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.82);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.16), 0 10px 28px rgba(250, 204, 21, 0.1);
+  pointer-events: none;
+  position: fixed;
+  z-index: 2147483645;
+}
+
+#finpilot-extension-root .fp-widget {
+  backdrop-filter: blur(18px);
+  background: var(--fp-bg);
+  border: 1px solid var(--fp-border);
+  border-radius: 8px;
+  box-shadow: var(--fp-shadow);
+  min-height: 174px;
+  max-height: calc(100vh - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 13px 38px 13px 13px;
+  pointer-events: auto;
+  position: fixed;
+  transform: translateZ(0);
+  transition: border-color 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+  width: 300px;
+  user-select: text;
+}
+
+#finpilot-extension-root .fp-widget-ai {
+  min-height: 198px;
+  padding-left: 38px;
+  padding-right: 13px;
+}
+
+#finpilot-extension-root .fp-widget::before {
+  content: "";
+  height: 3px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+#finpilot-extension-root .fp-widget-panic::before {
+  background: var(--fp-red);
+}
+
+#finpilot-extension-root .fp-widget-fomo::before {
+  background: var(--fp-green);
+}
+
+#finpilot-extension-root .fp-widget-neutral::before {
+  background: var(--fp-yellow);
+}
+
+#finpilot-extension-root .fp-widget-loading {
+  min-height: 146px;
+}
+
+#finpilot-extension-root .fp-widget-loading::before {
+  background: linear-gradient(90deg, var(--fp-green), var(--fp-yellow));
+}
+
+#finpilot-extension-root .fp-widget-header {
+  align-items: flex-start;
+  display: flex;
+  min-height: 34px;
+  padding-right: 104px;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-widget-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  position: absolute;
+  right: -25px;
+  top: 0;
+}
+
+#finpilot-extension-root .fp-widget-ai .fp-widget-actions {
+  right: 0;
+}
+
+#finpilot-extension-root .fp-widget-symbol {
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+#finpilot-extension-root .fp-widget-time {
+  color: var(--fp-muted);
+  font-size: 11px;
+  margin-top: 3px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-widget-header > div:first-child {
+  min-width: 0;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-sentiment-pill {
+  border-radius: 999px;
+  color: #09101d;
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 850;
+  padding: 5px 8px;
+}
+
+#finpilot-extension-root .fp-widget-close {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+  color: rgba(247, 250, 252, 0.82);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 850;
+  height: 20px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  width: 20px;
+}
+
+#finpilot-extension-root .fp-widget-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+#finpilot-extension-root .fp-widget-panic .fp-sentiment-pill {
+  background: var(--fp-red);
+}
+
+#finpilot-extension-root .fp-widget-fomo .fp-sentiment-pill {
+  background: var(--fp-green);
+}
+
+#finpilot-extension-root .fp-widget-neutral .fp-sentiment-pill {
+  background: var(--fp-yellow);
+}
+
+#finpilot-extension-root .fp-widget-title {
+  font-size: 14px;
+  font-weight: 850;
+  margin-top: 10px;
+}
+
+#finpilot-extension-root .fp-widget-reason {
+  color: rgba(247, 250, 252, 0.84);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 8px 0 0;
+}
+
+#finpilot-extension-root .fp-widget-reason strong {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-alert-line {
+  background: rgba(250, 204, 21, 0.11);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  border-radius: 999px;
+  color: #fde68a;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-top: 7px;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+#finpilot-extension-root .fp-context-line {
+  color: rgba(247, 250, 252, 0.62);
+  font-size: 10px;
+  font-weight: 720;
+  line-height: 1.35;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+#finpilot-extension-root .fp-market-line {
+  color: rgba(247, 250, 252, 0.76);
+  font-size: 10px;
+  font-weight: 760;
+  line-height: 1.35;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+#finpilot-extension-root .fp-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+#finpilot-extension-root .fp-keywords span {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  color: rgba(247, 250, 252, 0.78);
+  font-size: 10px;
+  font-weight: 720;
+  padding: 4px 7px;
+}
+
+#finpilot-extension-root .fp-widget-footer {
+  align-items: center;
+  color: var(--fp-muted);
+  display: flex;
+  font-size: 11px;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+#finpilot-extension-root .fp-widget-nav {
+  align-items: center;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.62);
+  border-radius: 50%;
+  box-shadow: 0 7px 22px rgba(250, 204, 21, 0.18);
+  color: #fef08a;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 18px;
+  font-weight: 900;
+  height: 30px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  width: 30px;
+  z-index: 2;
+}
+
+#finpilot-extension-root .fp-widget-next {
+  right: 6px;
+}
+
+#finpilot-extension-root .fp-widget-back {
+  left: 6px;
+}
+
+#finpilot-extension-root .fp-widget-nav:hover {
+  background: var(--fp-yellow);
+  border-color: var(--fp-yellow);
+  box-shadow: 0 8px 26px rgba(250, 204, 21, 0.34);
+  color: #1f1300;
+  transform: translateY(-50%) scale(1.08);
+}
+
+#finpilot-extension-root .fp-page-indicator {
+  bottom: 4px;
+  color: rgba(247, 250, 252, 0.42);
+  font-size: 9px;
+  font-weight: 800;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+#finpilot-extension-root .fp-ai-loading {
+  align-items: flex-start;
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#finpilot-extension-root .fp-ai-pulse {
+  animation: fp-ai-pulse 900ms ease-in-out infinite;
+  background: var(--fp-green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+  flex: 0 0 auto;
+  height: 10px;
+  margin-top: 5px;
+  width: 10px;
+}
+
+#finpilot-extension-root .fp-ai-loading .fp-widget-title,
+#finpilot-extension-root .fp-ai-loading .fp-widget-reason {
+  margin-top: 0;
+}
+
+#finpilot-extension-root .fp-ai-action {
+  background: rgba(34, 197, 94, 0.09);
+  border-left: 2px solid rgba(34, 197, 94, 0.72);
+  color: rgba(247, 250, 252, 0.82);
+  font-size: 11px;
+  line-height: 1.45;
+  margin-top: 10px;
+  padding: 7px 8px;
+}
+
+#finpilot-extension-root .fp-ai-retry {
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  border-radius: 6px;
+  color: #fef08a;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 12px;
+  padding: 7px 10px;
+}
+
+#finpilot-extension-root .fp-loading-title {
+  font-size: 14px;
+  font-weight: 850;
+  margin-top: 14px;
+}
+
+#finpilot-extension-root .fp-loading-copy {
+  color: rgba(247, 250, 252, 0.72);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 8px;
+}
+
+#finpilot-extension-root .fp-loading-bar {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  height: 4px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+#finpilot-extension-root .fp-loading-bar span {
+  animation: fp-loading-bar 840ms ease-in-out infinite;
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.95), rgba(250, 204, 21, 0));
+  display: block;
+  height: 100%;
+  width: 55%;
+}
+
+#finpilot-extension-root .fp-ripple {
+  border: 2px solid rgba(34, 197, 94, 0.78);
+  border-radius: 50%;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+  pointer-events: none;
+  position: fixed;
+  width: 10px;
+}
+
+#finpilot-extension-root .fp-ripple-run {
+  animation: fp-ripple 520ms ease-out both;
+}
+
+#finpilot-extension-root .fp-hidden {
+  display: none !important;
+}
+
+@keyframes fp-ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@keyframes fp-loading-bar {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(210%);
+  }
+}
+
+@keyframes fp-ai-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    opacity: 0.7;
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-toolbar {
+    bottom: 12px;
+    right: 76px;
+  }
+
+  #finpilot-extension-root .fp-chat-fab {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  #finpilot-extension-root .fp-chat-panel {
+    bottom: 74px;
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  #finpilot-extension-root .fp-settings-panel,
+  #finpilot-extension-root[data-docked="true"] .fp-settings-panel {
+    bottom: 62px;
+    left: 12px;
+    right: 12px;
+    top: auto;
+    width: auto;
+  }
+
+  #finpilot-extension-root .fp-widget {
+    width: min(286px, calc(100vw - 24px));
+  }
+}
+
+/* FinPilot 0.9: SSI compact bubble and volume-first Radar */
+#finpilot-extension-root .fp-launcher {
+  align-items: center;
+  background: #25243a;
+  border: 1px solid #44425c;
+  border-radius: 7px;
+  bottom: 16px;
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.34);
+  color: #f2f2f6;
+  display: inline-flex;
+  height: 38px;
+  overflow: visible;
+  padding: 0 10px 0 7px;
+  right: 18px;
+  transition: background-color 150ms ease, border-color 150ms ease, width 180ms ease;
+  width: 138px;
+}
+
+#finpilot-extension-root .fp-launcher::after {
+  background: #25243a;
+  border-bottom: 1px solid #44425c;
+  border-right: 1px solid #44425c;
+  bottom: -5px;
+  content: "";
+  height: 9px;
+  position: absolute;
+  right: 13px;
+  transform: rotate(45deg);
+  width: 9px;
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active {
+  background: #2c2b42;
+  border-color: #5b5973;
+  box-shadow: 0 11px 26px rgba(0, 0, 0, 0.38);
+}
+
+#finpilot-extension-root .fp-launcher:hover::after,
+#finpilot-extension-root .fp-launcher.fp-active::after {
+  background: #2c2b42;
+  border-color: #5b5973;
+}
+
+#finpilot-extension-root .fp-launcher-mark {
+  align-items: center;
+  background: #1fb486;
+  border: 0;
+  border-radius: 5px;
+  color: #071b14;
+  display: inline-flex;
+  flex: 0 0 24px;
+  font-size: 9px;
+  font-weight: 950;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+#finpilot-extension-root .fp-launcher-label {
+  flex: 1 1 auto;
+  font-size: 11px;
+  font-weight: 850;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-launcher-status {
+  flex: 0 0 6px;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  background: #302e38;
+  border-color: #d5af42;
+  width: 166px;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert::after {
+  background: #302e38;
+  border-color: #d5af42;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  background: #e5bd4c;
+  color: #211a06;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  background: #191827;
+  border: 1px solid #3b394e;
+  bottom: 66px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+  right: 18px;
+}
+
+#finpilot-extension-root .fp-chat-header,
+#finpilot-extension-root .fp-chat-form {
+  background: #211f32;
+  border-color: #363449;
+}
+
+#finpilot-extension-root .fp-panel-view,
+#finpilot-extension-root .fp-panel-view-scan,
+#finpilot-extension-root .fp-panel-view-alerts,
+#finpilot-extension-root .fp-panel-view-plans,
+#finpilot-extension-root .fp-panel-view-history,
+#finpilot-extension-root .fp-panel-view-settings {
+  background: #191827;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span,
+#finpilot-extension-root .fp-chat-example,
+#finpilot-extension-root .fp-settings-key,
+#finpilot-extension-root .fp-alert-input {
+  background: #252438;
+  border-color: #3c3a50;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: #153f35;
+  border-color: #256d59;
+}
+
+#finpilot-extension-root .fp-chat-send,
+#finpilot-extension-root .fp-alert-save {
+  background: #1fb486;
+  border-color: #1fb486;
+  color: #071b14;
+}
+
+#finpilot-extension-root .fp-chat-send:hover,
+#finpilot-extension-root .fp-alert-save:hover {
+  background: #25c493;
+}
+
+#finpilot-extension-root .fp-panel-menu {
+  background: #252438;
+  border-color: #444259;
+}
+
+#finpilot-extension-root .fp-chat-menu-item:hover,
+#finpilot-extension-root .fp-chat-menu-item.fp-active {
+  background: #302f45;
+}
+
+#finpilot-extension-root .fp-radar-status-row,
+#finpilot-extension-root .fp-radar-rules,
+#finpilot-extension-root .fp-alert-email-settings,
+#finpilot-extension-root .fp-alert-history {
+  border-color: #302e42;
+}
+
+#finpilot-extension-root .fp-radar-rules strong {
+  color: #f1f1f5;
+}
+
+#finpilot-extension-root .fp-alert-policy-summary {
+  background: #222134;
+  border: 1px solid #363449;
+  border-radius: 6px;
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+#finpilot-extension-root .fp-alert-policy-summary strong {
+  color: #e9e9ef;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+#finpilot-extension-root .fp-alert-policy-summary span {
+  color: #9896aa;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+#finpilot-extension-root .fp-alert-config {
+  border-top: 1px solid #302e42;
+  margin-top: 10px;
+  padding-top: 3px;
+}
+
+#finpilot-extension-root .fp-alert-config > summary {
+  color: #b8b6c7;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  list-style: none;
+  padding: 8px 1px 4px;
+}
+
+#finpilot-extension-root .fp-alert-config > summary::-webkit-details-marker {
+  display: none;
+}
+
+#finpilot-extension-root .fp-alert-config > summary::after {
+  color: #77758c;
+  content: "+";
+  float: right;
+  font-size: 14px;
+}
+
+#finpilot-extension-root .fp-alert-config[open] > summary::after {
+  content: "−";
+}
+
+#finpilot-extension-root .fp-alert-config .fp-settings-field {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#finpilot-extension-root .fp-alert-config .fp-alert-actions {
+  padding-bottom: 2px;
+}
+
+#finpilot-extension-root .fp-alert-strong strong {
+  color: #e5bd4c;
+}
+
+#finpilot-extension-root .fp-alert-attention strong {
+  color: #52cfa8;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-launcher {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  #finpilot-extension-root .fp-chat-panel {
+    bottom: 60px;
+    right: 10px;
+  }
+}
+
+/* FinPilot 0.9.1: circular assistant launcher */
+#finpilot-extension-root .fp-launcher,
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  align-items: center;
+  background: #22b889;
+  border: 1px solid #55d0aa;
+  border-radius: 50%;
+  bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  display: inline-flex;
+  gap: 0;
+  height: 48px;
+  justify-content: center;
+  min-width: 48px;
+  overflow: visible;
+  padding: 0;
+  right: 16px;
+  width: 48px;
+}
+
+#finpilot-extension-root .fp-launcher::after,
+#finpilot-extension-root .fp-launcher.fp-has-alert::after {
+  display: none;
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active,
+#finpilot-extension-root .fp-launcher.fp-has-alert:hover {
+  background: #2ac695;
+  border-color: #78ddbd;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  transform: translateY(-1px);
+}
+
+#finpilot-extension-root .fp-launcher-mark,
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  background: transparent;
+  color: #071a14;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 950;
+  height: auto;
+  letter-spacing: 0;
+  width: auto;
+}
+
+#finpilot-extension-root .fp-launcher-label {
+  display: none;
+}
+
+#finpilot-extension-root .fp-launcher-status {
+  background: #d8e2de;
+  border: 2px solid #174b3c;
+  bottom: 3px;
+  box-shadow: none;
+  height: 9px;
+  position: absolute;
+  right: 3px;
+  width: 9px;
+}
+
+#finpilot-extension-root .fp-launcher.fp-radar-running .fp-launcher-status {
+  background: #f2c94c;
+}
+
+#finpilot-extension-root .fp-launcher-alert-count {
+  background: #f2c94c;
+  border: 2px solid #191827;
+  border-radius: 9px;
+  color: #201a08;
+  font-size: 9px;
+  height: 19px;
+  margin: 0;
+  min-width: 19px;
+  padding: 0 4px;
+  position: absolute;
+  right: -5px;
+  top: -5px;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  background: #191827;
+  border: 1px solid #3b394e;
+  border-radius: 8px;
+  bottom: 76px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+  height: min(460px, calc(100vh - 96px));
+  right: 16px;
+  width: min(320px, calc(100vw - 24px));
+}
+
+#finpilot-extension-root .fp-chat-header {
+  background: #211f32;
+  min-height: 50px;
+  padding: 7px 8px 7px 10px;
+}
+
+#finpilot-extension-root .fp-chat-brand {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+#finpilot-extension-root .fp-chat-brand-mark {
+  align-items: center;
+  background: #22b889;
+  border-radius: 50%;
+  color: #071a14;
+  display: inline-flex;
+  flex: 0 0 28px;
+  font-size: 9px;
+  font-weight: 950;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+#finpilot-extension-root .fp-chat-title {
+  color: #f3f2f6;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  color: #aaa8b8;
+  font-size: 9px;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  gap: 9px;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  line-height: 1.48;
+  max-width: 92%;
+}
+
+#finpilot-extension-root .fp-chat-message > span {
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span {
+  background: #252438;
+  border: 1px solid #39384d;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: #174b3d;
+  border: 1px solid #27745d;
+}
+
+#finpilot-extension-root .fp-chat-form {
+  align-items: end;
+  background: #211f32;
+  gap: 7px;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  padding: 8px;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: #29283b;
+  border: 1px solid #424057;
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 9px 10px;
+}
+
+#finpilot-extension-root .fp-chat-input:focus {
+  border-color: #398f73;
+  box-shadow: 0 0 0 1px rgba(34, 184, 137, 0.16);
+}
+
+#finpilot-extension-root .fp-chat-send {
+  align-items: center;
+  background: #22b889;
+  border: 0;
+  border-radius: 50%;
+  color: #071a14;
+  display: inline-flex;
+  font-size: 18px;
+  font-weight: 900;
+  height: 36px;
+  justify-content: center;
+  padding: 0 0 2px;
+  width: 36px;
+}
+
+#finpilot-extension-root .fp-chat-send:hover {
+  background: #2ac695;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-launcher,
+  #finpilot-extension-root .fp-launcher.fp-has-alert {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  #finpilot-extension-root .fp-chat-panel {
+    bottom: 70px;
+    right: 10px;
+  }
+}
+
+/* Final premium theme - must remain the last theme block. */
+#finpilot-extension-root .fp-launcher,
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  background: #1c1f27;
+  border-color: #4ad6a7;
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active {
+  background: #252934;
+  border-color: #76e4be;
+}
+
+#finpilot-extension-root .fp-launcher-mark,
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  color: #55dcae;
+  font-size: 20px;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  border-color: #f1c75b;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  color: #f1c75b;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  backdrop-filter: blur(12px);
+  background: rgba(20, 21, 28, 0.97);
+  border-color: #30333f;
+  height: min(480px, calc(100vh - 96px));
+  width: min(328px, calc(100vw - 24px));
+}
+
+#finpilot-extension-root .fp-chat-header {
+  background: rgba(27, 29, 38, 0.98);
+  border-bottom-color: #2b2e39;
+  min-height: 52px;
+}
+
+#finpilot-extension-root .fp-chat-brand-mark {
+  background: #20242c;
+  border: 1px solid #3b8f74;
+  color: #55dcae;
+  font-size: 14px;
+}
+
+#finpilot-extension-root .fp-chat-title-row {
+  align-items: baseline;
+  display: flex;
+  gap: 7px;
+}
+
+#finpilot-extension-root .fp-chat-symbol {
+  color: #8f94a2;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  color: #858b99;
+}
+
+#finpilot-extension-root .fp-panel-view,
+#finpilot-extension-root .fp-panel-view-scan,
+#finpilot-extension-root .fp-panel-view-alerts,
+#finpilot-extension-root .fp-panel-view-plans,
+#finpilot-extension-root .fp-panel-view-history,
+#finpilot-extension-root .fp-panel-view-settings {
+  background: transparent;
+}
+
+#finpilot-extension-root .fp-chat-empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: auto 0;
+  padding: 28px 14px 18px;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-chat-welcome-mark {
+  align-items: center;
+  background: #20242c;
+  border: 1px solid #355f53;
+  border-radius: 50%;
+  color: #55dcae;
+  display: inline-flex;
+  font-size: 18px;
+  height: 40px;
+  justify-content: center;
+  margin-bottom: 12px;
+  width: 40px;
+}
+
+#finpilot-extension-root .fp-chat-empty-title {
+  color: #f4f5f7;
+  font-size: 14px;
+  max-width: 230px;
+}
+
+#finpilot-extension-root .fp-chat-empty p {
+  color: #8f94a2;
+  line-height: 1.5;
+  margin-top: 6px;
+  max-width: 250px;
+}
+
+#finpilot-extension-root .fp-chat-examples {
+  align-self: stretch;
+  display: grid;
+  gap: 0;
+  margin-top: 18px;
+}
+
+#finpilot-extension-root .fp-chat-example,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #2b2e39;
+  border-radius: 0;
+  color: #d9dce3;
+  display: flex;
+  font-size: 10px;
+  justify-content: space-between;
+  min-height: 37px;
+  padding: 0 3px;
+  text-align: left;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-chat-example:hover,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan:hover {
+  background: rgba(255, 255, 255, 0.025);
+  color: #55dcae;
+}
+
+#finpilot-extension-root .fp-chat-example span {
+  color: #686e7b;
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  gap: 12px;
+  padding: 12px 10px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  max-width: 94%;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-chat-assistant {
+  padding-left: 30px;
+}
+
+#finpilot-extension-root .fp-chat-avatar {
+  align-items: center;
+  background: #20242c;
+  border: 1px solid #355f53;
+  border-radius: 50%;
+  color: #55dcae;
+  display: inline-flex;
+  font-size: 10px;
+  height: 22px;
+  justify-content: center;
+  left: 0;
+  padding: 0;
+  position: absolute;
+  top: 1px;
+  width: 22px;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span:not(.fp-chat-avatar) {
+  background: transparent;
+  border: 0;
+  color: #e6e8ed;
+  padding: 1px 0;
+}
+
+#finpilot-extension-root .fp-chat-user {
+  margin-left: auto;
+  max-width: 84%;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: #17483b;
+  border-color: #266650;
+  border-radius: 8px 8px 2px 8px;
+}
+
+#finpilot-extension-root .fp-chat-actions {
+  opacity: 0.22;
+  transition: opacity 140ms ease;
+}
+
+#finpilot-extension-root .fp-chat-assistant:hover .fp-chat-actions,
+#finpilot-extension-root .fp-chat-assistant:focus-within .fp-chat-actions {
+  opacity: 1;
+}
+
+#finpilot-extension-root .fp-chat-form {
+  background: rgba(27, 29, 38, 0.98);
+  border-top-color: #2b2e39;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: #22252e;
+  border-color: #363a47;
+  color: #f2f3f6;
+}
+
+#finpilot-extension-root .fp-chat-send {
+  background: #4ad6a7;
+  color: #0e211a;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-chat-actions {
+    opacity: 1;
+  }
+}
+
+/* FinPilot 0.9.2: premium conversation surface. */
+#finpilot-extension-root .fp-launcher,
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  background: #1c1f27;
+  border: 1px solid #4ad6a7;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.46);
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active {
+  background: #252934;
+  border-color: #76e4be;
+}
+
+#finpilot-extension-root .fp-launcher-mark,
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  color: #55dcae;
+  font-size: 20px;
+  line-height: 1;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  border-color: #f1c75b;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  color: #f1c75b;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  backdrop-filter: blur(12px);
+  background: rgba(20, 21, 28, 0.97);
+  border: 1px solid #30333f;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.52);
+  height: min(480px, calc(100vh - 96px));
+  width: min(328px, calc(100vw - 24px));
+}
+
+#finpilot-extension-root .fp-chat-header {
+  background: rgba(27, 29, 38, 0.98);
+  border-bottom: 1px solid #2b2e39;
+  min-height: 52px;
+  padding: 8px 8px 8px 10px;
+}
+
+#finpilot-extension-root .fp-chat-brand-mark {
+  background: #20242c;
+  border: 1px solid #3b8f74;
+  color: #55dcae;
+  font-size: 14px;
+}
+
+#finpilot-extension-root .fp-chat-title-row {
+  align-items: baseline;
+  display: flex;
+  gap: 7px;
+}
+
+#finpilot-extension-root .fp-chat-title {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+#finpilot-extension-root .fp-chat-symbol {
+  color: #8f94a2;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  color: #858b99;
+  margin-top: 1px;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle,
+#finpilot-extension-root .fp-chat-close,
+#finpilot-extension-root .fp-chat-back {
+  color: #8f94a2;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle:hover,
+#finpilot-extension-root .fp-chat-menu-toggle.fp-active,
+#finpilot-extension-root .fp-chat-close:hover,
+#finpilot-extension-root .fp-chat-back:hover {
+  background: #292c36;
+  color: #f4f5f7;
+}
+
+#finpilot-extension-root .fp-panel-menu {
+  background: #1b1d26;
+  border: 1px solid #343743;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.46);
+}
+
+#finpilot-extension-root .fp-chat-menu-item {
+  border-bottom-color: #2b2e39;
+  padding: 8px 11px;
+}
+
+#finpilot-extension-root .fp-chat-menu-item:hover,
+#finpilot-extension-root .fp-chat-menu-item.fp-active {
+  background: #242731;
+}
+
+#finpilot-extension-root .fp-panel-view,
+#finpilot-extension-root .fp-panel-view-scan,
+#finpilot-extension-root .fp-panel-view-alerts,
+#finpilot-extension-root .fp-panel-view-plans,
+#finpilot-extension-root .fp-panel-view-history,
+#finpilot-extension-root .fp-panel-view-settings {
+  background: transparent;
+}
+
+#finpilot-extension-root .fp-chat-empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: auto 0;
+  padding: 28px 14px 18px;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-chat-welcome-mark {
+  align-items: center;
+  background: #20242c;
+  border: 1px solid #355f53;
+  border-radius: 50%;
+  color: #55dcae;
+  display: inline-flex;
+  font-size: 18px;
+  height: 40px;
+  justify-content: center;
+  margin-bottom: 12px;
+  width: 40px;
+}
+
+#finpilot-extension-root .fp-chat-empty-title {
+  color: #f4f5f7;
+  font-size: 14px;
+  max-width: 230px;
+}
+
+#finpilot-extension-root .fp-chat-empty p {
+  color: #8f94a2;
+  line-height: 1.5;
+  margin-top: 6px;
+  max-width: 250px;
+}
+
+#finpilot-extension-root .fp-chat-examples {
+  align-self: stretch;
+  display: grid;
+  gap: 0;
+  margin-top: 18px;
+}
+
+#finpilot-extension-root .fp-chat-example,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #2b2e39;
+  border-radius: 0;
+  color: #d9dce3;
+  display: flex;
+  font-size: 10px;
+  font-weight: 750;
+  justify-content: space-between;
+  min-height: 37px;
+  padding: 0 3px;
+  text-align: left;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-chat-example:hover,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan:hover {
+  background: rgba(255, 255, 255, 0.025);
+  color: #55dcae;
+}
+
+#finpilot-extension-root .fp-chat-example span {
+  color: #686e7b;
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  gap: 12px;
+  padding: 12px 10px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  max-width: 94%;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-chat-assistant {
+  padding-left: 30px;
+}
+
+#finpilot-extension-root .fp-chat-avatar {
+  align-items: center;
+  background: #20242c;
+  border: 1px solid #355f53;
+  border-radius: 50%;
+  color: #55dcae;
+  display: inline-flex;
+  font-size: 10px;
+  height: 22px;
+  justify-content: center;
+  left: 0;
+  padding: 0;
+  position: absolute;
+  top: 1px;
+  width: 22px;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span:not(.fp-chat-avatar) {
+  background: transparent;
+  border: 0;
+  color: #e6e8ed;
+  padding: 1px 0;
+}
+
+#finpilot-extension-root .fp-chat-user {
+  margin-left: auto;
+  max-width: 84%;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: #17483b;
+  border: 1px solid #266650;
+  border-radius: 8px 8px 2px 8px;
+  color: #f0f6f3;
+}
+
+#finpilot-extension-root .fp-chat-actions {
+  opacity: 0.22;
+  transition: opacity 140ms ease;
+}
+
+#finpilot-extension-root .fp-chat-assistant:hover .fp-chat-actions,
+#finpilot-extension-root .fp-chat-assistant:focus-within .fp-chat-actions {
+  opacity: 1;
+}
+
+#finpilot-extension-root .fp-chat-meta {
+  color: #707684;
+  font-size: 8px;
+}
+
+#finpilot-extension-root .fp-chat-form {
+  background: rgba(27, 29, 38, 0.98);
+  border-top: 1px solid #2b2e39;
+  padding: 8px;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: #22252e;
+  border: 1px solid #363a47;
+  color: #f2f3f6;
+}
+
+#finpilot-extension-root .fp-chat-input::placeholder {
+  color: #747a88;
+}
+
+#finpilot-extension-root .fp-chat-send {
+  background: #4ad6a7;
+  color: #0e211a;
+}
+
+#finpilot-extension-root .fp-chat-send:hover {
+  background: #65dfb7;
+}
+
+#finpilot-extension-root .fp-subview-header,
+#finpilot-extension-root .fp-radar-status-row,
+#finpilot-extension-root .fp-radar-rules,
+#finpilot-extension-root .fp-alert-email-settings,
+#finpilot-extension-root .fp-alert-history {
+  border-color: #2b2e39;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-chat-actions {
+    opacity: 1;
+  }
+}
+
+/* Unified FinPilot shell */
+#finpilot-extension-root {
+  --fp-panel: #0a111d;
+  --fp-panel-2: #0f1928;
+  --fp-line: rgba(148, 163, 184, 0.18);
+  --fp-line-strong: rgba(148, 163, 184, 0.3);
+  --fp-accent: #35c978;
+  --fp-accent-soft: rgba(53, 201, 120, 0.13);
+  --fp-warning: #f3c84b;
+  --fp-cyan: #4fc3d7;
+}
+
+#finpilot-extension-root .fp-toolbar,
+#finpilot-extension-root .fp-chat-fab,
+#finpilot-extension-root .fp-settings-panel {
+  display: none !important;
+}
+
+#finpilot-extension-root .fp-launcher {
+  align-items: center;
+  background: #0d1725;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  border-radius: 8px;
+  bottom: 18px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+  color: #f8fafc;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  height: 42px;
+  justify-content: flex-start;
+  padding: 0 11px 0 8px;
+  pointer-events: auto;
+  position: fixed;
+  right: 18px;
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  width: 126px;
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active {
+  background: #112033;
+  border-color: rgba(53, 201, 120, 0.62);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(53, 201, 120, 0.08);
+  transform: translateY(-1px);
+}
+
+#finpilot-extension-root .fp-launcher-mark,
+#finpilot-extension-root .fp-chat-brand-mark {
+  align-items: center;
+  background: var(--fp-accent);
+  border-radius: 6px;
+  color: #03170b;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 950;
+  height: 26px;
+  justify-content: center;
+  width: 26px;
+}
+
+#finpilot-extension-root .fp-launcher-label {
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-launcher-status {
+  background: var(--fp-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(53, 201, 120, 0.12);
+  height: 7px;
+  margin-left: auto;
+  width: 7px;
+}
+
+#finpilot-extension-root .fp-launcher[data-source="loading"] .fp-launcher-status {
+  animation: fp-ai-pulse 1.2s infinite;
+  background: var(--fp-warning);
+}
+
+#finpilot-extension-root .fp-launcher[data-source="error"] .fp-launcher-status {
+  background: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+}
+
+#finpilot-extension-root .fp-launcher.fp-disabled {
+  opacity: 0.62;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  backdrop-filter: blur(12px);
+  background: var(--fp-panel);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 8px;
+  bottom: 70px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.48);
+  color: #f8fafc;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  height: min(640px, calc(100vh - 92px));
+  overflow: hidden;
+  pointer-events: auto;
+  position: fixed;
+  right: 18px;
+  width: min(382px, calc(100vw - 28px));
+}
+
+#finpilot-extension-root .fp-chat-header {
+  align-items: center;
+  background: #0d1725;
+  border-bottom: 1px solid var(--fp-line);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 10px 11px 10px 12px;
+}
+
+#finpilot-extension-root .fp-chat-brand {
+  align-items: center;
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-chat-brand > div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-chat-title {
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  color: #8fa1b7;
+  font-size: 10px;
+  line-height: 1.25;
+  margin: 0;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-chat-header-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+#finpilot-extension-root .fp-chat-mode-inline {
+  display: inline-flex;
+}
+
+#finpilot-extension-root .fp-chat-mode-group {
+  background: #111d2c;
+  border: 1px solid var(--fp-line);
+  border-radius: 7px;
+  display: inline-flex;
+  padding: 2px;
+}
+
+#finpilot-extension-root .fp-chat-mode {
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: #8fa1b7;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 900;
+  height: 24px;
+  padding: 0 7px;
+}
+
+#finpilot-extension-root .fp-chat-mode.fp-active {
+  background: var(--fp-accent-soft);
+  color: #8ce8b5;
+}
+
+#finpilot-extension-root .fp-chat-settings,
+#finpilot-extension-root .fp-chat-close {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #91a1b4;
+  cursor: pointer;
+  display: inline-flex;
+  height: 29px;
+  justify-content: center;
+  padding: 0;
+  width: 29px;
+}
+
+#finpilot-extension-root .fp-chat-settings:hover,
+#finpilot-extension-root .fp-chat-settings.fp-active,
+#finpilot-extension-root .fp-chat-close:hover {
+  background: rgba(148, 163, 184, 0.1);
+  border-color: var(--fp-line);
+  color: #f8fafc;
+}
+
+#finpilot-extension-root .fp-chat-settings svg,
+#finpilot-extension-root .fp-view-icon svg,
+#finpilot-extension-root .fp-watchlist-scan svg {
+  fill: none;
+  height: 15px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 15px;
+}
+
+#finpilot-extension-root .fp-chat-close {
+  font-size: 18px;
+}
+
+#finpilot-extension-root .fp-chat-tabs {
+  background: #0b1420;
+  border-bottom: 1px solid var(--fp-line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 42px;
+  padding: 0 8px;
+}
+
+#finpilot-extension-root .fp-chat-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #8798ad;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 850;
+  padding: 0 8px;
+}
+
+#finpilot-extension-root .fp-chat-tab:hover {
+  color: #d9e3ef;
+}
+
+#finpilot-extension-root .fp-chat-tab.fp-active {
+  border-bottom-color: var(--fp-accent);
+  color: #eef5fb;
+}
+
+#finpilot-extension-root .fp-panel-context {
+  align-items: center;
+  background: #0c1623;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  color: #9cadbf;
+  display: flex;
+  font-size: 10px;
+  gap: 7px;
+  min-height: 32px;
+  overflow: hidden;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-panel-context span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#finpilot-extension-root .fp-context-dot {
+  background: var(--fp-accent);
+  border-radius: 50%;
+  flex: 0 0 auto;
+  height: 6px;
+  width: 6px;
+}
+
+#finpilot-extension-root .fp-panel-view {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#finpilot-extension-root .fp-panel-view-chat {
+  display: flex;
+  flex-direction: column;
+}
+
+#finpilot-extension-root .fp-chat-memory {
+  align-items: center;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 0;
+  padding: 7px 12px;
+}
+
+#finpilot-extension-root .fp-chat-memory span {
+  background: transparent;
+  border: 0;
+  color: #91a3b8;
+  overflow: hidden;
+  padding: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-chat-memory-clear {
+  background: transparent;
+  border: 0;
+  color: #aebdcd;
+  padding: 2px 0;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 14px 12px;
+  scrollbar-color: rgba(148, 163, 184, 0.36) transparent;
+  scrollbar-width: thin;
+}
+
+#finpilot-extension-root .fp-chat-empty {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #aab8c8;
+  margin: auto 0;
+  padding: 22px 8px;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-empty-kicker {
+  color: #75dca3;
+  display: block;
+  font-size: 9px;
+  font-weight: 900;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-chat-empty-title {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+#finpilot-extension-root .fp-chat-empty p {
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: 280px;
+}
+
+#finpilot-extension-root .fp-chat-examples {
+  justify-content: center;
+}
+
+#finpilot-extension-root .fp-chat-example {
+  background: #121d2c;
+  border-color: var(--fp-line);
+  border-radius: 6px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  max-width: 96%;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-chat-message > span {
+  border-radius: 7px;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: rgba(23, 107, 66, 0.38);
+  border-color: rgba(53, 201, 120, 0.32);
+}
+
+#finpilot-extension-root .fp-chat-assistant > span {
+  background: #111b29;
+  border-color: var(--fp-line);
+}
+
+#finpilot-extension-root .fp-chat-form {
+  align-items: end;
+  background: #0d1623;
+  border-top: 1px solid var(--fp-line);
+  display: grid;
+  flex: 0 0 auto;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 54px;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: #111b29;
+  border: 1px solid var(--fp-line-strong);
+  border-radius: 7px;
+  color: #f8fafc;
+  font-size: 12px;
+  line-height: 1.4;
+  max-height: 94px;
+  min-height: 42px;
+  outline: none;
+  padding: 10px;
+  resize: none;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-chat-input:focus {
+  border-color: rgba(53, 201, 120, 0.62);
+  box-shadow: 0 0 0 3px rgba(53, 201, 120, 0.08);
+}
+
+#finpilot-extension-root .fp-chat-send {
+  background: var(--fp-accent);
+  border: 0;
+  border-radius: 7px;
+  color: #04150b;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 950;
+  height: 42px;
+  padding: 0 10px;
+}
+
+#finpilot-extension-root .fp-panel-view-scan,
+#finpilot-extension-root .fp-panel-view-plans,
+#finpilot-extension-root .fp-panel-view-history,
+#finpilot-extension-root .fp-panel-view-settings {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: rgba(148, 163, 184, 0.36) transparent;
+  scrollbar-width: thin;
+}
+
+#finpilot-extension-root .fp-view-loading,
+#finpilot-extension-root .fp-view-empty {
+  align-items: center;
+  color: #9fb0c2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  min-height: 100%;
+  padding: 28px;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-view-loading strong,
+#finpilot-extension-root .fp-view-empty strong {
+  color: #eef5fb;
+  font-size: 14px;
+}
+
+#finpilot-extension-root .fp-view-loading p,
+#finpilot-extension-root .fp-view-empty p {
+  line-height: 1.5;
+  margin: 0;
+  max-width: 290px;
+}
+
+#finpilot-extension-root .fp-spinner {
+  animation: fp-spin 720ms linear infinite;
+  border: 2px solid rgba(148, 163, 184, 0.22);
+  border-radius: 50%;
+  border-top-color: var(--fp-accent);
+  height: 24px;
+  width: 24px;
+}
+
+#finpilot-extension-root .fp-watchlist-scan {
+  align-items: center;
+  background: var(--fp-accent);
+  border: 0;
+  border-radius: 7px;
+  color: #04150b;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 900;
+  gap: 7px;
+  height: 36px;
+  justify-content: center;
+  margin-top: 6px;
+  padding: 0 12px;
+}
+
+#finpilot-extension-root .fp-scan-summary {
+  align-items: center;
+  border-bottom: 1px solid var(--fp-line);
+  display: flex;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 9px 12px;
+}
+
+#finpilot-extension-root .fp-scan-summary > div {
+  display: grid;
+  gap: 3px;
+}
+
+#finpilot-extension-root .fp-scan-summary strong {
+  font-size: 12px;
+}
+
+#finpilot-extension-root .fp-scan-summary span {
+  color: #8fa1b7;
+  font-size: 10px;
+}
+
+#finpilot-extension-root .fp-watchlist-scan.fp-icon-button {
+  background: #121e2d;
+  border: 1px solid var(--fp-line);
+  color: #c9d5e2;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  width: 30px;
+}
+
+#finpilot-extension-root .fp-scan-list {
+  overflow: visible;
+}
+
+#finpilot-extension-root .fp-scan-row {
+  align-items: center;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 22px 70px minmax(0, 1fr);
+  min-height: 66px;
+  padding: 8px 12px;
+}
+
+#finpilot-extension-root .fp-scan-rank {
+  color: #607287;
+  font-size: 10px;
+  font-weight: 850;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-scan-symbol,
+#finpilot-extension-root .fp-scan-reading {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-scan-symbol strong {
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-scan-symbol span,
+#finpilot-extension-root .fp-scan-reading small {
+  color: #8fa1b7;
+  font-size: 9px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+#finpilot-extension-root .fp-scan-label {
+  color: #d9e4ef;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-scan-pressure .fp-scan-label {
+  color: #ff9393;
+}
+
+#finpilot-extension-root .fp-scan-support .fp-scan-label {
+  color: #76dda4;
+}
+
+#finpilot-extension-root .fp-scan-neutral .fp-scan-label {
+  color: #f2d477;
+}
+
+#finpilot-extension-root .fp-scan-footnote {
+  color: #74869b;
+  font-size: 9px;
+  line-height: 1.4;
+  margin: 0;
+  padding: 10px 12px 14px;
+}
+
+#finpilot-extension-root .fp-history-view-list {
+  display: grid;
+}
+
+#finpilot-extension-root .fp-chat-history-item {
+  align-items: flex-start;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 0;
+  color: #edf4fb;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  min-height: 76px;
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-chat-history-item:hover {
+  background: rgba(148, 163, 184, 0.07);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+#finpilot-extension-root .fp-history-dot {
+  background: var(--fp-accent);
+  border-radius: 2px;
+  box-shadow: none;
+  height: 34px;
+  width: 3px;
+}
+
+#finpilot-extension-root .fp-settings-view {
+  display: grid;
+  gap: 16px;
+  padding: 18px 16px;
+}
+
+#finpilot-extension-root .fp-view-heading {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+#finpilot-extension-root .fp-view-heading > div {
+  display: grid;
+  gap: 3px;
+}
+
+#finpilot-extension-root .fp-view-heading strong {
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-view-heading p {
+  color: #8fa1b7;
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-view-icon {
+  align-items: center;
+  background: var(--fp-accent-soft);
+  border-radius: 7px;
+  color: #83e8b0;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+#finpilot-extension-root .fp-settings-key {
+  background: #101a28;
+  border-radius: 7px;
+}
+
+#finpilot-extension-root .fp-settings-note {
+  border-top: 1px solid var(--fp-line);
+  color: #8394a8;
+  display: grid;
+  font-size: 10px;
+  gap: 4px;
+  line-height: 1.45;
+  padding-top: 14px;
+}
+
+#finpilot-extension-root .fp-settings-note strong {
+  color: #b8c5d3;
+}
+
+#finpilot-extension-root .fp-panel-view::-webkit-scrollbar,
+#finpilot-extension-root .fp-chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+#finpilot-extension-root .fp-panel-view::-webkit-scrollbar-track,
+#finpilot-extension-root .fp-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#finpilot-extension-root .fp-panel-view::-webkit-scrollbar-thumb,
+#finpilot-extension-root .fp-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.34);
+  border-radius: 4px;
+}
+
+@keyframes fp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-launcher {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  #finpilot-extension-root .fp-chat-panel {
+    bottom: 64px;
+    height: min(620px, calc(100vh - 76px));
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  #finpilot-extension-root .fp-chat-subtitle {
+    display: none;
+  }
+
+  #finpilot-extension-root .fp-chat-mode {
+    padding: 0 5px;
+  }
+
+  #finpilot-extension-root .fp-scan-row {
+    grid-template-columns: 18px 62px minmax(0, 1fr);
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+}
+
+#finpilot-extension-root .fp-widget-quickline {
+  color: #9eb0c3;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.35;
+  margin-top: 7px;
+}
+
+#finpilot-extension-root .fp-battle-meta {
+  color: #a9b8c8;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-top: 7px;
+}
+
+#finpilot-extension-root .fp-battle-levels {
+  display: grid;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+#finpilot-extension-root .fp-battle-level-row {
+  align-items: start;
+  background: rgba(255, 255, 255, 0.045);
+  border-left: 2px solid rgba(148, 163, 184, 0.46);
+  display: grid;
+  font-size: 10px;
+  gap: 7px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  line-height: 1.35;
+  padding: 6px 7px;
+}
+
+#finpilot-extension-root .fp-battle-level-row span {
+  color: rgba(226, 232, 240, 0.55);
+  font-weight: 760;
+}
+
+#finpilot-extension-root .fp-battle-level-row strong {
+  color: rgba(248, 250, 252, 0.9);
+  font-weight: 780;
+  overflow-wrap: anywhere;
+}
+
+#finpilot-extension-root .fp-battle-confirm {
+  border-left-color: rgba(52, 211, 153, 0.72);
+}
+
+#finpilot-extension-root .fp-battle-invalidate {
+  border-left-color: rgba(251, 113, 133, 0.72);
+}
+
+#finpilot-extension-root .fp-battle-observation {
+  color: rgba(226, 232, 240, 0.65);
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#finpilot-extension-root .fp-widget-details-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #76dca4;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 850;
+  margin-top: 7px;
+  padding: 0;
+  width: fit-content;
+}
+
+#finpilot-extension-root .fp-widget-plan-actions {
+  display: flex;
+  margin-top: 9px;
+}
+
+#finpilot-extension-root .fp-setup-track {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.36);
+  border-radius: 7px;
+  color: #bbf7d0;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 850;
+  min-height: 29px;
+  padding: 0 10px;
+}
+
+#finpilot-extension-root .fp-setup-track:hover {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(74, 222, 128, 0.58);
+}
+
+#finpilot-extension-root .fp-setup-track.fp-active,
+#finpilot-extension-root .fp-setup-track:disabled {
+  background: rgba(148, 163, 184, 0.1);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: rgba(226, 232, 240, 0.58);
+  cursor: default;
+}
+
+#finpilot-extension-root .fp-widget-details {
+  display: none;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#finpilot-extension-root .fp-widget.fp-details-open .fp-widget-details {
+  display: grid;
+}
+
+/* Compact chat shell - FinPilot 0.9 */
+#finpilot-extension-root .fp-launcher {
+  background: #25243a;
+  border-color: #44425c;
+  border-radius: 7px;
+  bottom: 16px;
+  gap: 7px;
+  height: 38px;
+  padding: 0 10px 0 7px;
+  right: 18px;
+  width: 138px;
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active {
+  background: #2c2b42;
+  border-color: #5b5973;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  transform: none;
+}
+
+#finpilot-extension-root .fp-launcher-label {
+  font-size: 11px;
+}
+
+#finpilot-extension-root .fp-launcher-status {
+  background: #64748b;
+  box-shadow: none;
+  height: 6px;
+  width: 6px;
+}
+
+#finpilot-extension-root .fp-launcher.fp-radar-running .fp-launcher-status {
+  background: #2bc283;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  border-color: rgba(245, 197, 66, 0.72);
+}
+
+#finpilot-extension-root .fp-launcher-alert-count {
+  align-items: center;
+  background: #f5c542;
+  border-radius: 6px;
+  color: #17120a;
+  display: inline-flex;
+  font-size: 9px;
+  font-weight: 900;
+  height: 17px;
+  justify-content: center;
+  margin-left: auto;
+  min-width: 17px;
+  padding: 0 4px;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  backdrop-filter: none;
+  background: #191827;
+  border-color: #3b394e;
+  border-radius: 8px;
+  bottom: 66px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.46);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: min(460px, calc(100vh - 78px));
+  right: 18px;
+  width: min(320px, calc(100vw - 24px));
+}
+
+#finpilot-extension-root .fp-chat-header {
+  align-items: center;
+  background: #211f32;
+  border-bottom-color: #363449;
+  min-height: 48px;
+  padding: 7px 8px 7px 11px;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-chat-brand {
+  gap: 0;
+}
+
+#finpilot-extension-root .fp-chat-title {
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  align-items: center;
+  color: #9797aa;
+  display: flex;
+  font-size: 9px;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+#finpilot-extension-root .fp-radar-dot {
+  background: #64748b;
+  border-radius: 50%;
+  height: 5px;
+  width: 5px;
+}
+
+#finpilot-extension-root .fp-radar-dot.fp-active {
+  background: #2bc283;
+}
+
+#finpilot-extension-root .fp-chat-header-actions {
+  gap: 2px;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle,
+#finpilot-extension-root .fp-chat-close,
+#finpilot-extension-root .fp-chat-back {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: #a8a8ba;
+  cursor: pointer;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle:hover,
+#finpilot-extension-root .fp-chat-menu-toggle.fp-active,
+#finpilot-extension-root .fp-chat-close:hover,
+#finpilot-extension-root .fp-chat-back:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f6f6fa;
+}
+
+#finpilot-extension-root .fp-chat-close {
+  font-size: 17px;
+}
+
+#finpilot-extension-root .fp-panel-menu {
+  background: #252438;
+  border: 1px solid #444259;
+  border-radius: 7px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  display: grid;
+  overflow: hidden;
+  position: absolute;
+  right: 36px;
+  top: 39px;
+  width: 190px;
+  z-index: 8;
+}
+
+#finpilot-extension-root .fp-chat-menu-item {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ececf2;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  min-height: 45px;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+#finpilot-extension-root .fp-chat-menu-item:last-child {
+  border-bottom: 0;
+}
+
+#finpilot-extension-root .fp-chat-menu-item:hover,
+#finpilot-extension-root .fp-chat-menu-item.fp-active {
+  background: #302f45;
+}
+
+#finpilot-extension-root .fp-chat-menu-item strong {
+  font-size: 11px;
+}
+
+#finpilot-extension-root .fp-chat-menu-item span {
+  color: #9292a6;
+  font-size: 9px;
+}
+
+#finpilot-extension-root .fp-panel-view,
+#finpilot-extension-root .fp-panel-view-scan,
+#finpilot-extension-root .fp-panel-view-alerts,
+#finpilot-extension-root .fp-panel-view-plans,
+#finpilot-extension-root .fp-panel-view-history,
+#finpilot-extension-root .fp-panel-view-settings {
+  background: #191827;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#finpilot-extension-root .fp-subview-header {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  min-height: 38px;
+  padding: 4px 8px;
+}
+
+#finpilot-extension-root .fp-subview-header strong {
+  font-size: 12px;
+}
+
+#finpilot-extension-root .fp-subview-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+  scrollbar-width: thin;
+}
+
+#finpilot-extension-root .fp-chat-memory {
+  min-height: 27px;
+  padding: 5px 9px;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  gap: 8px;
+  padding: 9px;
+}
+
+#finpilot-extension-root .fp-chat-empty {
+  margin: 0;
+  padding: 16px 8px 10px;
+  text-align: left;
+}
+
+#finpilot-extension-root .fp-empty-kicker {
+  display: none;
+}
+
+#finpilot-extension-root .fp-chat-empty-title {
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-chat-empty p {
+  font-size: 11px;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-chat-examples {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+#finpilot-extension-root .fp-chat-example {
+  background: #252438;
+  border-color: #3c3a50;
+  border-radius: 6px;
+  font-size: 10px;
+  padding: 5px 7px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  font-size: 11px;
+  line-height: 1.45;
+  max-width: 95%;
+}
+
+#finpilot-extension-root .fp-chat-message > span {
+  border-radius: 7px;
+  padding: 8px 9px;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span {
+  background: #252438;
+  border-color: #3c3a50;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: #153f35;
+  border-color: #256d59;
+}
+
+#finpilot-extension-root .fp-chat-form {
+  background: #211f32;
+  border-top-color: #363449;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 46px;
+  padding: 7px;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: #252438;
+  border-color: #3c3a50;
+  border-radius: 6px;
+  font-size: 11px;
+  min-height: 38px;
+  padding: 8px;
+}
+
+#finpilot-extension-root .fp-chat-send {
+  background: #1fb486;
+  border-radius: 6px;
+  height: 38px;
+}
+
+#finpilot-extension-root .fp-settings-view,
+#finpilot-extension-root .fp-radar-view {
+  display: grid;
+  gap: 0;
+  padding: 0;
+}
+
+#finpilot-extension-root .fp-settings-section,
+#finpilot-extension-root .fp-view-heading,
+#finpilot-extension-root .fp-settings-field,
+#finpilot-extension-root .fp-settings-status,
+#finpilot-extension-root .fp-settings-actions,
+#finpilot-extension-root .fp-settings-note {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+#finpilot-extension-root .fp-settings-section,
+#finpilot-extension-root .fp-view-heading {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 10px 0;
+}
+
+#finpilot-extension-root .fp-settings-section {
+  display: grid;
+  gap: 7px;
+}
+
+#finpilot-extension-root .fp-settings-section-label {
+  color: #9a9aad;
+  font-size: 9px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-settings-mode-note {
+  margin: 8px 0 0;
+  color: rgba(51, 65, 85, 0.72);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+#finpilot-extension-root .fp-mode-matrix {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#finpilot-extension-root .fp-mode-card {
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 9px;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px;
+}
+
+#finpilot-extension-root .fp-mode-card.fp-active {
+  background: linear-gradient(145deg, rgba(6, 78, 59, 0.48), rgba(15, 23, 42, 0.78));
+  border-color: rgba(52, 211, 153, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.08);
+}
+
+#finpilot-extension-root .fp-mode-card > div {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-mode-card strong {
+  color: #f8fafc;
+  font-size: 11px;
+}
+
+#finpilot-extension-root .fp-mode-card > div span {
+  color: #6ee7b7;
+  font-size: 7px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-mode-card p,
+#finpilot-extension-root .fp-mode-card small {
+  line-height: 1.4;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-mode-card p {
+  color: #cbd5e1;
+  font-size: 8px;
+}
+
+#finpilot-extension-root .fp-mode-card small {
+  color: #7f8ea3;
+  font-size: 7px;
+}
+
+#finpilot-extension-root .fp-chat-mode-inline {
+  width: fit-content;
+}
+
+#finpilot-extension-root .fp-settings-field {
+  gap: 5px;
+  padding-top: 9px;
+}
+
+#finpilot-extension-root .fp-settings-key,
+#finpilot-extension-root .fp-alert-input {
+  background: #252438;
+  border: 1px solid #3c3a50;
+  border-radius: 6px;
+  color: #f4f4f7;
+  font-size: 11px;
+  height: 36px;
+  outline: none;
+  padding: 0 9px;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-settings-key:focus,
+#finpilot-extension-root .fp-alert-input:focus {
+  border-color: #2b9f7d;
+  box-shadow: none;
+}
+
+#finpilot-extension-root .fp-radar-status-row,
+#finpilot-extension-root .fp-radar-rules,
+#finpilot-extension-root .fp-alert-email-settings,
+#finpilot-extension-root .fp-alert-history {
+  border-bottom: 1px solid #302e42;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-radar-status-row,
+#finpilot-extension-root .fp-alert-email-head {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-radar-status-row > div,
+#finpilot-extension-root .fp-alert-email-head > div {
+  display: grid;
+  gap: 3px;
+}
+
+#finpilot-extension-root .fp-radar-status-row strong {
+  font-size: 12px;
+}
+
+#finpilot-extension-root .fp-radar-status-row span,
+#finpilot-extension-root .fp-alert-email-head small,
+#finpilot-extension-root .fp-radar-rules small {
+  color: #9292a6;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+#finpilot-extension-root .fp-radar-toggle,
+#finpilot-extension-root .fp-radar-email-toggle {
+  background: #2a2a3d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #aaaabb;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 900;
+  height: 27px;
+  min-width: 42px;
+}
+
+#finpilot-extension-root .fp-radar-toggle.fp-active,
+#finpilot-extension-root .fp-radar-email-toggle.fp-active {
+  background: #153f35;
+  border-color: #256d59;
+  color: #72d9b8;
+}
+
+#finpilot-extension-root .fp-radar-rules {
+  display: grid;
+  gap: 5px;
+}
+
+#finpilot-extension-root .fp-radar-rules p {
+  color: #d6d6df;
+  font-size: 10px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-alert-email-settings {
+  display: grid;
+  gap: 0;
+}
+
+#finpilot-extension-root .fp-alert-actions {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 10px;
+}
+
+#finpilot-extension-root .fp-alert-actions button {
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 850;
+  height: 33px;
+}
+
+#finpilot-extension-root .fp-alert-test {
+  background: #29293c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d8d8e2;
+}
+
+#finpilot-extension-root .fp-alert-save {
+  background: #1fb486;
+  border: 1px solid #1fb486;
+  color: #07160f;
+}
+
+#finpilot-extension-root .fp-alert-mail-status {
+  color: #b8b8c7;
+  font-size: 9px;
+  line-height: 1.4;
+  padding-top: 7px;
+}
+
+#finpilot-extension-root .fp-alert-history {
+  display: grid;
+  gap: 0;
+}
+
+#finpilot-extension-root .fp-setup-plans-view {
+  display: grid;
+  gap: 0;
+}
+
+#finpilot-extension-root .fp-setup-plans-summary,
+#finpilot-extension-root .fp-setup-plan-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-setup-plans-summary {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-setup-plans-summary > div {
+  display: grid;
+  gap: 3px;
+}
+
+#finpilot-extension-root .fp-setup-plans-summary strong {
+  font-size: 12px;
+}
+
+#finpilot-extension-root .fp-setup-plans-summary span,
+#finpilot-extension-root .fp-setup-empty,
+#finpilot-extension-root .fp-setup-footnote {
+  color: #9292a6;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+#finpilot-extension-root .fp-setup-radar-state {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  color: #a8a8b8;
+  flex: 0 0 auto;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 4px 7px;
+}
+
+#finpilot-extension-root .fp-setup-radar-state.fp-active {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(74, 222, 128, 0.3);
+  color: #86efac;
+}
+
+#finpilot-extension-root .fp-setup-plan-section {
+  display: grid;
+  gap: 8px;
+}
+
+#finpilot-extension-root .fp-setup-scorecard {
+  background:
+    linear-gradient(135deg, rgba(14, 116, 144, 0.18), rgba(15, 23, 42, 0.82)),
+    radial-gradient(circle at 85% 0, rgba(52, 211, 153, 0.16), transparent 44%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-setup-scorecard > div {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 6px;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-setup-scorecard > div:first-child {
+  padding-left: 0;
+}
+
+#finpilot-extension-root .fp-setup-scorecard > div:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+#finpilot-extension-root .fp-setup-scorecard strong {
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-setup-scorecard span,
+#finpilot-extension-root .fp-setup-scorecard-metrics span {
+  color: #94a3b8;
+  font-size: 7px;
+  line-height: 1.25;
+}
+
+#finpilot-extension-root .fp-setup-scorecard-metrics {
+  background: rgba(2, 6, 23, 0.42);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 7px 10px;
+}
+
+#finpilot-extension-root .fp-setup-scorecard-metrics strong {
+  color: #cbd5e1;
+  font-size: 8px;
+}
+
+#finpilot-extension-root .fp-setup-plan-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-left: 3px solid #facc15;
+  border-radius: 10px;
+  display: grid;
+  gap: 7px;
+  padding: 9px;
+}
+
+#finpilot-extension-root .fp-setup-plan-card.fp-setup-status-confirmed {
+  border-left-color: #34d399;
+}
+
+#finpilot-extension-root .fp-setup-plan-card.fp-setup-status-invalidated {
+  border-left-color: #fb7185;
+}
+
+#finpilot-extension-root .fp-setup-plan-card.fp-setup-status-expired {
+  border-left-color: #94a3b8;
+}
+
+#finpilot-extension-root .fp-setup-plan-card.fp-setup-status-cancelled {
+  border-left-color: #64748b;
+  opacity: 0.88;
+}
+
+#finpilot-extension-root .fp-setup-plan-head,
+#finpilot-extension-root .fp-setup-plan-foot {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-setup-plan-head > div {
+  display: grid;
+  gap: 2px;
+}
+
+#finpilot-extension-root .fp-setup-plan-head strong {
+  font-size: 11px;
+}
+
+#finpilot-extension-root .fp-setup-plan-head span,
+#finpilot-extension-root .fp-setup-plan-foot small {
+  color: #9292a6;
+  font-size: 8px;
+}
+
+#finpilot-extension-root .fp-setup-status {
+  background: rgba(250, 204, 21, 0.12);
+  border-radius: 999px;
+  color: #fde68a;
+  font-size: 8px;
+  font-weight: 850;
+  padding: 4px 6px;
+}
+
+#finpilot-extension-root .fp-setup-thesis {
+  color: #e5e7eb;
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-setup-condition {
+  display: grid;
+  font-size: 9px;
+  gap: 5px;
+  grid-template-columns: 46px minmax(0, 1fr);
+  line-height: 1.35;
+}
+
+#finpilot-extension-root .fp-setup-condition span {
+  color: #9292a6;
+}
+
+#finpilot-extension-root .fp-setup-condition strong {
+  color: #d8d8e2;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+#finpilot-extension-root .fp-setup-condition.fp-confirm strong {
+  color: #a7f3d0;
+}
+
+#finpilot-extension-root .fp-setup-condition.fp-invalidate strong {
+  color: #fecdd3;
+}
+
+#finpilot-extension-root .fp-setup-journal {
+  background: rgba(2, 6, 23, 0.34);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  padding: 6px 7px;
+}
+
+#finpilot-extension-root .fp-setup-journal summary,
+#finpilot-extension-root .fp-setup-archive summary {
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+#finpilot-extension-root .fp-setup-journal-grid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 8px;
+}
+
+#finpilot-extension-root .fp-setup-journal-grid label {
+  color: #9292a6;
+  display: grid;
+  font-size: 8px;
+  gap: 4px;
+}
+
+#finpilot-extension-root .fp-setup-journal-grid label:first-child,
+#finpilot-extension-root .fp-setup-journal-wide {
+  grid-column: 1 / -1;
+}
+
+#finpilot-extension-root .fp-setup-journal-grid input,
+#finpilot-extension-root .fp-setup-journal-grid select,
+#finpilot-extension-root .fp-setup-journal-grid textarea {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 6px;
+  color: #e5e7eb;
+  font: inherit;
+  min-width: 0;
+  outline: none;
+  padding: 6px;
+  resize: vertical;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-setup-journal-grid input:focus,
+#finpilot-extension-root .fp-setup-journal-grid select:focus,
+#finpilot-extension-root .fp-setup-journal-grid textarea:focus {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+#finpilot-extension-root .fp-setup-plan-save {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 6px;
+  color: #bae6fd;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 850;
+  margin-top: 7px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-setup-archive {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-setup-archive .fp-setup-plan-section {
+  border: 0;
+  padding: 8px 0 0;
+}
+
+#finpilot-extension-root .fp-setup-review {
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 7px;
+}
+
+#finpilot-extension-root .fp-setup-review.fp-review-follow_through {
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+#finpilot-extension-root .fp-setup-review.fp-review-failed {
+  border-color: rgba(251, 113, 133, 0.3);
+}
+
+#finpilot-extension-root .fp-setup-review-head,
+#finpilot-extension-root .fp-setup-review-metrics {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-setup-review-head span {
+  color: #7dd3fc;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-setup-review-head strong {
+  color: #e2e8f0;
+  font-size: 8px;
+  text-align: right;
+}
+
+#finpilot-extension-root .fp-setup-review-metrics span,
+#finpilot-extension-root .fp-setup-review-rules span,
+#finpilot-extension-root .fp-setup-review p {
+  color: #94a3b8;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+#finpilot-extension-root .fp-setup-review-metrics strong {
+  color: #f8fafc;
+  font-size: 9px;
+}
+
+#finpilot-extension-root .fp-setup-review-rules {
+  display: grid;
+  gap: 3px;
+}
+
+#finpilot-extension-root .fp-setup-review-rules span {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-setup-review-rules strong {
+  color: #cbd5e1;
+  text-align: right;
+}
+
+#finpilot-extension-root .fp-setup-review p {
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-setup-plan-remove {
+  background: transparent;
+  border: 0;
+  color: #a8a8b8;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 0 2px 6px;
+}
+
+#finpilot-extension-root .fp-setup-plan-remove:hover {
+  color: #f8fafc;
+}
+
+#finpilot-extension-root .fp-setup-empty {
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-setup-footnote {
+  margin: 0;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-setup-quality-lab {
+  background:
+    radial-gradient(circle at 92% 0, rgba(245, 158, 11, 0.16), transparent 42%),
+    linear-gradient(145deg, rgba(8, 47, 73, 0.82), rgba(2, 6, 23, 0.92));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: grid;
+  gap: 9px;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-pro-feature-gate {
+  background:
+    radial-gradient(circle at 92% 0, rgba(251, 191, 36, 0.16), transparent 44%),
+    linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(2, 6, 23, 0.94));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-pro-feature-gate > div {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+}
+
+#finpilot-extension-root .fp-pro-feature-gate > div span {
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 999px;
+  color: #fde68a;
+  font-size: 7px;
+  font-weight: 950;
+  padding: 3px 6px;
+}
+
+#finpilot-extension-root .fp-pro-feature-gate strong {
+  color: #f8fafc;
+  font-size: 10px;
+}
+
+#finpilot-extension-root .fp-pro-feature-gate p {
+  color: #94a3b8;
+  font-size: 8px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-pro-feature-gate .fp-chat-mode {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: #fde68a;
+  justify-self: start;
+  padding: 0 10px;
+}
+
+@media (max-width: 460px) {
+  #finpilot-extension-root .fp-mode-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+#finpilot-extension-root .fp-setup-quality-head {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-setup-quality-head > div {
+  display: grid;
+  gap: 3px;
+}
+
+#finpilot-extension-root .fp-setup-quality-head strong {
+  color: #f8fafc;
+  font-size: 10px;
+}
+
+#finpilot-extension-root .fp-setup-quality-export {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 7px;
+  color: #fde68a;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 850;
+  min-height: 26px;
+  padding: 0 8px;
+}
+
+#finpilot-extension-root .fp-setup-quality-export:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.52);
+}
+
+#finpilot-extension-root .fp-setup-quality-export:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+
+#finpilot-extension-root .fp-setup-quality-metrics {
+  background: rgba(2, 6, 23, 0.48);
+  border: 1px solid rgba(125, 211, 252, 0.12);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+#finpilot-extension-root .fp-setup-quality-metrics > div {
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 4px;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-setup-quality-metrics > div:last-child {
+  border-right: 0;
+}
+
+#finpilot-extension-root .fp-setup-quality-metrics strong {
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-setup-quality-metrics span {
+  color: #94a3b8;
+  font-size: 7px;
+  line-height: 1.25;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback-summary {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback-summary span {
+  background: rgba(148, 163, 184, 0.08);
+  border-radius: 999px;
+  color: #94a3b8;
+  font-size: 7px;
+  padding: 3px 6px;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback-summary .fp-quality-useful {
+  color: #86efac;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback-summary .fp-quality-noisy {
+  color: #fde68a;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback-summary .fp-quality-wrong {
+  color: #fda4af;
+}
+
+#finpilot-extension-root .fp-setup-readiness {
+  display: grid;
+  gap: 3px;
+  padding: 8px 9px;
+  border: 1px solid rgba(251, 191, 36, 0.18);
+  border-radius: 9px;
+  background: rgba(251, 191, 36, 0.06);
+}
+
+#finpilot-extension-root .fp-setup-readiness strong {
+  color: #fde68a;
+  font-size: 8px;
+}
+
+#finpilot-extension-root .fp-setup-readiness span {
+  color: #94a3b8;
+  font-size: 7px;
+  line-height: 1.4;
+}
+
+#finpilot-extension-root .fp-setup-readiness.fp-ready {
+  border-color: rgba(74, 222, 128, 0.2);
+  background: rgba(74, 222, 128, 0.06);
+}
+
+#finpilot-extension-root .fp-setup-readiness.fp-ready strong {
+  color: #86efac;
+}
+
+#finpilot-extension-root .fp-setup-readiness.fp-integrity-failed {
+  border-color: rgba(251, 113, 133, 0.2);
+  background: rgba(251, 113, 133, 0.06);
+}
+
+#finpilot-extension-root .fp-setup-readiness.fp-integrity-failed strong {
+  color: #fda4af;
+}
+
+#finpilot-extension-root .fp-setup-quality-breakdowns {
+  display: grid;
+  gap: 7px;
+}
+
+#finpilot-extension-root .fp-setup-quality-scope {
+  color: #64748b;
+  font-size: 7px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-setup-quality-breakdown {
+  display: grid;
+  gap: 4px;
+}
+
+#finpilot-extension-root .fp-setup-quality-breakdown > span {
+  color: #7dd3fc;
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-setup-quality-breakdown > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#finpilot-extension-root .fp-setup-quality-chip {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.13);
+  border-radius: 6px;
+  display: grid;
+  gap: 1px;
+  min-width: 62px;
+  padding: 4px 6px;
+}
+
+#finpilot-extension-root .fp-setup-quality-chip strong {
+  color: #e2e8f0;
+  font-size: 8px;
+}
+
+#finpilot-extension-root .fp-setup-quality-chip small {
+  color: #64748b;
+  font-size: 6px;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback {
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 7px;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback span {
+  color: #cbd5e1;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+#finpilot-extension-root .fp-setup-quality-feedback small {
+  color: #64748b;
+  font-size: 7px;
+}
+
+#finpilot-extension-root .fp-setup-feedback-actions {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#finpilot-extension-root .fp-setup-feedback {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 6px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 7px;
+  font-weight: 800;
+  min-height: 25px;
+  padding: 3px 4px;
+}
+
+#finpilot-extension-root .fp-setup-feedback:hover {
+  background: rgba(148, 163, 184, 0.15);
+  color: #e2e8f0;
+}
+
+#finpilot-extension-root .fp-setup-feedback.fp-active[data-feedback="useful"] {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(74, 222, 128, 0.38);
+  color: #86efac;
+}
+
+#finpilot-extension-root .fp-setup-feedback.fp-active[data-feedback="noisy"] {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #fde68a;
+}
+
+#finpilot-extension-root .fp-setup-feedback.fp-active[data-feedback="wrong_context"] {
+  background: rgba(244, 63, 94, 0.15);
+  border-color: rgba(251, 113, 133, 0.38);
+  color: #fda4af;
+}
+
+#finpilot-extension-root .fp-alert-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 4px;
+  padding: 9px 0;
+}
+
+#finpilot-extension-root .fp-alert-item > div {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+#finpilot-extension-root .fp-alert-item strong {
+  font-size: 11px;
+}
+
+#finpilot-extension-root .fp-alert-item span,
+#finpilot-extension-root .fp-alert-item small,
+#finpilot-extension-root .fp-alert-empty {
+  color: #9292a6;
+  font-size: 9px;
+}
+
+#finpilot-extension-root .fp-alert-item p {
+  color: #d2d2dc;
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-alert-strong strong {
+  color: #f5c542;
+}
+
+#finpilot-extension-root .fp-alert-attention strong {
+  color: #7fd9bb;
+}
+
+#finpilot-extension-root .fp-alert-empty {
+  margin: 9px 0 0;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-launcher {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  #finpilot-extension-root .fp-chat-panel {
+    bottom: 52px;
+    height: min(460px, calc(100vh - 64px));
+    right: 10px;
+    width: min(320px, calc(100vw - 20px));
+  }
+}
+
+/* Final circular launcher overrides - keep this block last. */
+#finpilot-extension-root .fp-launcher,
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  align-items: center;
+  background: #1c1f27;
+  border: 1px solid #4ad6a7;
+  border-radius: 50%;
+  bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  display: inline-flex;
+  gap: 0;
+  height: 48px;
+  justify-content: center;
+  min-width: 48px;
+  overflow: visible;
+  padding: 0;
+  right: 16px;
+  width: 48px;
+}
+
+#finpilot-extension-root .fp-launcher::after,
+#finpilot-extension-root .fp-launcher.fp-has-alert::after {
+  display: none;
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active,
+#finpilot-extension-root .fp-launcher.fp-has-alert:hover {
+  background: #252934;
+  border-color: #78ddbd;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  transform: translateY(-1px);
+}
+
+#finpilot-extension-root .fp-launcher-mark,
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  background: transparent;
+  color: #55dcae;
+  flex: 0 0 auto;
+  font-size: 20px;
+  font-weight: 950;
+  height: auto;
+  width: auto;
+}
+
+#finpilot-extension-root .fp-launcher-label {
+  display: none;
+}
+
+#finpilot-extension-root .fp-launcher-status {
+  background: #d8e2de;
+  border: 2px solid #174b3c;
+  bottom: 3px;
+  height: 9px;
+  position: absolute;
+  right: 3px;
+  width: 9px;
+}
+
+#finpilot-extension-root .fp-launcher.fp-radar-running .fp-launcher-status {
+  background: #f2c94c;
+}
+
+#finpilot-extension-root .fp-launcher-alert-count {
+  background: #f2c94c;
+  border: 2px solid #191827;
+  border-radius: 9px;
+  color: #201a08;
+  height: 19px;
+  margin: 0;
+  min-width: 19px;
+  position: absolute;
+  right: -5px;
+  top: -5px;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  backdrop-filter: blur(12px);
+  background: rgba(20, 21, 28, 0.97);
+  border-color: #30333f;
+  bottom: 76px;
+  height: min(480px, calc(100vh - 96px));
+  right: 16px;
+  width: min(328px, calc(100vw - 24px));
+}
+
+#finpilot-extension-root .fp-chat-brand {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+#finpilot-extension-root .fp-chat-brand-mark {
+  align-items: center;
+  background: #20242c;
+  border: 1px solid #3b8f74;
+  border-radius: 50%;
+  color: #55dcae;
+  display: inline-flex;
+  flex: 0 0 28px;
+  font-size: 14px;
+  font-weight: 950;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  line-height: 1.48;
+  max-width: 92%;
+}
+
+#finpilot-extension-root .fp-chat-message > span {
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+#finpilot-extension-root .fp-chat-form {
+  align-items: end;
+  gap: 7px;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  padding: 8px;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: #29283b;
+  border: 1px solid #424057;
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 9px 10px;
+}
+
+#finpilot-extension-root .fp-chat-send {
+  align-items: center;
+  background: #4ad6a7;
+  border: 0;
+  border-radius: 50%;
+  color: #071a14;
+  display: inline-flex;
+  font-size: 18px;
+  height: 36px;
+  justify-content: center;
+  padding: 0 0 2px;
+  width: 36px;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  border-color: #f1c75b;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  color: #f1c75b;
+}
+
+#finpilot-extension-root .fp-chat-header,
+#finpilot-extension-root .fp-chat-form {
+  background: rgba(27, 29, 38, 0.98);
+  border-color: #2b2e39;
+}
+
+#finpilot-extension-root .fp-chat-title-row {
+  align-items: baseline;
+  display: flex;
+  gap: 7px;
+}
+
+#finpilot-extension-root .fp-chat-symbol {
+  color: #8f94a2;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  color: #858b99;
+}
+
+#finpilot-extension-root .fp-panel-view,
+#finpilot-extension-root .fp-panel-view-scan,
+#finpilot-extension-root .fp-panel-view-alerts,
+#finpilot-extension-root .fp-panel-view-plans,
+#finpilot-extension-root .fp-panel-view-history,
+#finpilot-extension-root .fp-panel-view-settings {
+  background: transparent;
+}
+
+#finpilot-extension-root .fp-chat-empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: auto 0;
+  padding: 28px 14px 18px;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-chat-welcome-mark {
+  align-items: center;
+  background: #20242c;
+  border: 1px solid #355f53;
+  border-radius: 50%;
+  color: #55dcae;
+  display: inline-flex;
+  font-size: 18px;
+  height: 40px;
+  justify-content: center;
+  margin-bottom: 12px;
+  width: 40px;
+}
+
+#finpilot-extension-root .fp-chat-empty-title {
+  color: #f4f5f7;
+  font-size: 14px;
+  max-width: 230px;
+}
+
+#finpilot-extension-root .fp-chat-empty p {
+  color: #8f94a2;
+  line-height: 1.5;
+  margin-top: 6px;
+  max-width: 250px;
+}
+
+#finpilot-extension-root .fp-chat-examples {
+  align-self: stretch;
+  display: grid;
+  gap: 0;
+  margin-top: 18px;
+}
+
+#finpilot-extension-root .fp-chat-example,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #2b2e39;
+  border-radius: 0;
+  color: #d9dce3;
+  display: flex;
+  font-size: 10px;
+  justify-content: space-between;
+  min-height: 37px;
+  padding: 0 3px;
+  text-align: left;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-chat-example:hover,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan:hover {
+  background: rgba(255, 255, 255, 0.025);
+  color: #55dcae;
+}
+
+#finpilot-extension-root .fp-chat-example span {
+  color: #686e7b;
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  gap: 12px;
+  padding: 12px 10px;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  max-width: 94%;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-chat-assistant {
+  padding-left: 30px;
+}
+
+#finpilot-extension-root .fp-chat-avatar {
+  align-items: center;
+  background: #20242c;
+  border: 1px solid #355f53;
+  border-radius: 50%;
+  color: #55dcae;
+  display: inline-flex;
+  font-size: 10px;
+  height: 22px;
+  justify-content: center;
+  left: 0;
+  padding: 0;
+  position: absolute;
+  top: 1px;
+  width: 22px;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span:not(.fp-chat-avatar) {
+  background: transparent;
+  border: 0;
+  color: #e6e8ed;
+  padding: 1px 0;
+}
+
+#finpilot-extension-root .fp-chat-user {
+  margin-left: auto;
+  max-width: 84%;
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: #17483b;
+  border-color: #266650;
+  border-radius: 8px 8px 2px 8px;
+}
+
+#finpilot-extension-root .fp-chat-actions {
+  opacity: 0.22;
+  transition: opacity 140ms ease;
+}
+
+#finpilot-extension-root .fp-chat-assistant:hover .fp-chat-actions,
+#finpilot-extension-root .fp-chat-assistant:focus-within .fp-chat-actions {
+  opacity: 1;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: #22252e;
+  border-color: #363a47;
+  color: #f2f3f6;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-launcher,
+  #finpilot-extension-root .fp-launcher.fp-has-alert {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  #finpilot-extension-root .fp-chat-panel {
+    bottom: 70px;
+    right: 10px;
+  }
+}
+
+/* FinPilot 0.9.4: restored classic interface */
+#finpilot-extension-root {
+  --fp-classic-bg: rgba(8, 14, 25, 0.96);
+  --fp-classic-surface: rgba(255, 255, 255, 0.08);
+  --fp-classic-surface-hover: rgba(255, 255, 255, 0.12);
+  --fp-classic-border: rgba(255, 255, 255, 0.14);
+  --fp-classic-text: #f7fafc;
+  --fp-classic-muted: rgba(247, 250, 252, 0.68);
+  --fp-classic-green: #22c55e;
+  --fp-classic-yellow: #facc15;
+  --fp-classic-red: #ef4444;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+#finpilot-extension-root .fp-launcher,
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  align-items: center;
+  background: linear-gradient(135deg, var(--fp-classic-yellow) 0%, var(--fp-classic-green) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  bottom: 18px;
+  box-shadow: 0 16px 42px rgba(34, 197, 94, 0.28), 0 8px 28px rgba(0, 0, 0, 0.35);
+  display: inline-flex;
+  height: 52px;
+  justify-content: center;
+  min-width: 52px;
+  overflow: visible;
+  padding: 0;
+  right: 18px;
+  transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  width: 52px;
+}
+
+#finpilot-extension-root .fp-launcher::after,
+#finpilot-extension-root .fp-launcher.fp-has-alert::after,
+#finpilot-extension-root .fp-launcher-label,
+#finpilot-extension-root .fp-launcher-status {
+  display: none;
+}
+
+#finpilot-extension-root .fp-launcher:hover,
+#finpilot-extension-root .fp-launcher.fp-active,
+#finpilot-extension-root .fp-launcher.fp-has-alert:hover {
+  background: linear-gradient(135deg, #fde047 0%, #4ade80 100%);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 18px 48px rgba(34, 197, 94, 0.34), 0 10px 30px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+#finpilot-extension-root .fp-launcher-mark,
+#finpilot-extension-root .fp-launcher.fp-has-alert .fp-launcher-mark {
+  background: transparent;
+  color: #06121f;
+  font-size: 13px;
+  font-weight: 950;
+  height: auto;
+  width: auto;
+}
+
+#finpilot-extension-root .fp-launcher.fp-has-alert {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+#finpilot-extension-root .fp-launcher-alert-count {
+  align-items: center;
+  background: #fb7185;
+  border: 2px solid #08101d;
+  border-radius: 10px;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 9px;
+  font-weight: 900;
+  height: 20px;
+  justify-content: center;
+  margin: 0;
+  min-width: 20px;
+  padding: 0 4px;
+  position: absolute;
+  right: -4px;
+  top: -5px;
+}
+
+#finpilot-extension-root .fp-chat-panel {
+  backdrop-filter: blur(18px) saturate(145%);
+  background:
+    linear-gradient(180deg, rgba(9, 18, 31, 0.98), rgba(8, 13, 24, 0.96)),
+    var(--fp-classic-bg);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  border-radius: 16px;
+  bottom: 82px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(15, 23, 42, 0.78);
+  color: var(--fp-classic-text);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: min(580px, calc(100vh - 108px));
+  overflow: hidden;
+  right: 18px;
+  width: min(360px, calc(100vw - 28px));
+}
+
+#finpilot-extension-root .fp-chat-header {
+  align-items: center;
+  background: linear-gradient(135deg, rgba(5, 18, 29, 0.98), rgba(6, 36, 32, 0.9));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  min-height: 64px;
+  padding: 11px 10px 10px 14px;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-chat-brand {
+  align-items: center;
+  display: flex;
+  gap: 0;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-chat-brand-mark {
+  display: none;
+}
+
+#finpilot-extension-root .fp-chat-brand > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-chat-title-row {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+#finpilot-extension-root .fp-chat-title {
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+#finpilot-extension-root .fp-chat-symbol {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  border-radius: 999px;
+  color: #bbf7d0;
+  font-size: 9px;
+  font-weight: 850;
+  padding: 3px 7px;
+}
+
+#finpilot-extension-root .fp-chat-subtitle {
+  align-items: center;
+  color: var(--fp-classic-muted);
+  display: flex;
+  font-size: 11px;
+  gap: 6px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-header-status-dot {
+  background: rgba(148, 163, 184, 0.6);
+  border-radius: 50%;
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+}
+
+#finpilot-extension-root .fp-header-status-dot.fp-active {
+  background: var(--fp-classic-green);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+#finpilot-extension-root .fp-chat-header-actions {
+  align-items: center;
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle,
+#finpilot-extension-root .fp-chat-close,
+#finpilot-extension-root .fp-chat-back {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: var(--fp-classic-text);
+  cursor: pointer;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+#finpilot-extension-root .fp-chat-close {
+  font-size: 15px;
+}
+
+#finpilot-extension-root .fp-chat-menu-toggle:hover,
+#finpilot-extension-root .fp-chat-menu-toggle.fp-active,
+#finpilot-extension-root .fp-chat-close:hover,
+#finpilot-extension-root .fp-chat-back:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(250, 204, 21, 0.34);
+}
+
+#finpilot-extension-root .fp-panel-menu {
+  backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(7, 14, 26, 0.98);
+  border: 1px solid rgba(34, 197, 94, 0.24);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  display: grid;
+  overflow: hidden;
+  position: absolute;
+  right: 40px;
+  top: 48px;
+  width: 210px;
+  z-index: 8;
+}
+
+#finpilot-extension-root .fp-chat-menu-item {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--fp-classic-text);
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  min-height: 48px;
+  padding: 8px 11px;
+  text-align: left;
+}
+
+#finpilot-extension-root .fp-chat-menu-item:last-child {
+  border-bottom: 0;
+}
+
+#finpilot-extension-root .fp-chat-menu-item:hover,
+#finpilot-extension-root .fp-chat-menu-item.fp-active {
+  background: rgba(34, 197, 94, 0.09);
+}
+
+#finpilot-extension-root .fp-chat-menu-item strong {
+  font-size: 11px;
+}
+
+#finpilot-extension-root .fp-chat-menu-item span {
+  color: var(--fp-classic-muted);
+  font-size: 9px;
+}
+
+#finpilot-extension-root .fp-panel-view,
+#finpilot-extension-root .fp-panel-view-scan,
+#finpilot-extension-root .fp-panel-view-alerts,
+#finpilot-extension-root .fp-panel-view-plans,
+#finpilot-extension-root .fp-panel-view-history,
+#finpilot-extension-root .fp-panel-view-settings {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#finpilot-extension-root .fp-panel-view-chat {
+  display: flex;
+}
+
+#finpilot-extension-root .fp-subview-header {
+  align-items: center;
+  background: rgba(2, 6, 23, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex: 0 0 42px;
+  gap: 7px;
+  min-height: 42px;
+  padding: 6px 10px;
+}
+
+#finpilot-extension-root .fp-subview-header strong {
+  font-size: 12px;
+}
+
+#finpilot-extension-root .fp-chat-back {
+  background: transparent;
+  border-color: transparent;
+}
+
+#finpilot-extension-root .fp-subview-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#finpilot-extension-root .fp-chat-memory {
+  align-items: center;
+  background: rgba(2, 6, 23, 0.26);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex: 0 0 auto;
+  gap: 7px;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+#finpilot-extension-root .fp-chat-memory span {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  border-radius: 999px;
+  color: rgba(247, 250, 252, 0.76);
+  font-size: 10px;
+  overflow: hidden;
+  padding: 4px 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-chat-memory-clear {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: var(--fp-classic-muted);
+  cursor: pointer;
+  font-size: 9px;
+  padding: 4px 7px;
+}
+
+#finpilot-extension-root .fp-chat-messages {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 12px 12px 10px;
+  user-select: text;
+}
+
+#finpilot-extension-root .fp-chat-empty {
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--fp-classic-muted);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 12px;
+  text-align: left;
+}
+
+#finpilot-extension-root .fp-chat-welcome-mark {
+  display: none;
+}
+
+#finpilot-extension-root .fp-empty-kicker {
+  color: #86efac;
+  display: block;
+  font-size: 9px;
+  font-weight: 900;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-chat-empty-title {
+  color: var(--fp-classic-text);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+
+#finpilot-extension-root .fp-chat-empty p {
+  color: var(--fp-classic-muted);
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0;
+  max-width: none;
+}
+
+#finpilot-extension-root .fp-chat-examples {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+#finpilot-extension-root .fp-chat-example,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--fp-classic-text);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  height: 31px;
+  justify-content: center;
+  margin: 0;
+  padding: 0 9px 0 6px;
+  text-align: left;
+  width: auto;
+}
+
+#finpilot-extension-root .fp-chat-example:hover,
+#finpilot-extension-root .fp-chat-example.fp-watchlist-scan:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(250, 204, 21, 0.3);
+  color: #ffffff;
+}
+
+#finpilot-extension-root .fp-chat-example-icon {
+  align-items: center;
+  background: rgba(34, 197, 94, 0.12);
+  border: 0;
+  border-radius: 50%;
+  color: #86efac;
+  display: inline-flex;
+  height: 21px;
+  justify-content: center;
+  width: 21px;
+}
+
+#finpilot-extension-root .fp-chat-example-icon svg {
+  fill: none;
+  height: 11px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 11px;
+}
+
+#finpilot-extension-root .fp-chat-example-copy {
+  display: block;
+}
+
+#finpilot-extension-root .fp-chat-example-copy strong {
+  color: inherit;
+  font-size: 10px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-chat-example-copy small,
+#finpilot-extension-root .fp-chat-example-arrow {
+  display: none;
+}
+
+#finpilot-extension-root .fp-chat-message {
+  color: var(--fp-classic-text);
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 94%;
+  min-width: 0;
+  padding: 0;
+  position: relative;
+}
+
+#finpilot-extension-root .fp-chat-avatar {
+  display: none;
+}
+
+#finpilot-extension-root .fp-chat-assistant {
+  align-self: flex-start;
+  padding-left: 0;
+}
+
+#finpilot-extension-root .fp-chat-user {
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+#finpilot-extension-root .fp-chat-message > span,
+#finpilot-extension-root .fp-chat-assistant > span:not(.fp-chat-avatar) {
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+  padding: 9px 10px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+#finpilot-extension-root .fp-chat-assistant > span:not(.fp-chat-avatar) {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--fp-classic-text);
+}
+
+#finpilot-extension-root .fp-chat-user > span {
+  background: rgba(34, 197, 94, 0.22);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 13px;
+}
+
+#finpilot-extension-root .fp-chat-actions {
+  opacity: 1;
+}
+
+#finpilot-extension-root .fp-chat-form {
+  align-items: flex-end;
+  background: rgba(5, 11, 21, 0.56);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  flex: 0 0 auto;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 62px;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-chat-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: var(--fp-classic-text);
+  font-size: 12px;
+  line-height: 1.35;
+  max-height: 92px;
+  min-height: 42px;
+  outline: none;
+  padding: 9px 10px;
+  resize: none;
+}
+
+#finpilot-extension-root .fp-chat-input::placeholder {
+  color: rgba(226, 232, 240, 0.48);
+}
+
+#finpilot-extension-root .fp-chat-input:focus {
+  border-color: rgba(250, 204, 21, 0.62);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.12);
+}
+
+#finpilot-extension-root .fp-chat-send {
+  align-items: center;
+  background: var(--fp-classic-yellow);
+  border: 0;
+  border-radius: 12px;
+  color: #111827;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 900;
+  height: 42px;
+  justify-content: center;
+  min-width: 54px;
+  padding: 0 14px;
+  width: auto;
+}
+
+#finpilot-extension-root .fp-chat-send:hover {
+  background: #fde047;
+}
+
+#finpilot-extension-root .fp-chat-send:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+#finpilot-extension-root .fp-view-loading,
+#finpilot-extension-root .fp-view-empty {
+  align-items: flex-start;
+  color: var(--fp-classic-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 22px 14px;
+  text-align: left;
+}
+
+#finpilot-extension-root .fp-view-loading strong,
+#finpilot-extension-root .fp-view-empty strong {
+  color: var(--fp-classic-text);
+  font-size: 13px;
+}
+
+#finpilot-extension-root .fp-view-loading p,
+#finpilot-extension-root .fp-view-empty p {
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+#finpilot-extension-root .fp-spinner {
+  border-color: rgba(255, 255, 255, 0.12);
+  border-top-color: var(--fp-classic-green);
+  height: 24px;
+  width: 24px;
+}
+
+#finpilot-extension-root .fp-view-empty .fp-watchlist-scan {
+  align-items: center;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 999px;
+  color: #fde68a;
+  display: inline-flex;
+  font-size: 10px;
+  gap: 6px;
+  height: 34px;
+  margin: 5px 0 0;
+  padding: 0 11px;
+  width: auto;
+}
+
+#finpilot-extension-root .fp-scan-summary {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 9px 12px;
+}
+
+#finpilot-extension-root .fp-scan-summary > div {
+  display: grid;
+  gap: 3px;
+}
+
+#finpilot-extension-root .fp-scan-summary strong {
+  color: var(--fp-classic-text);
+  font-size: 12px;
+}
+
+#finpilot-extension-root .fp-scan-summary span {
+  color: var(--fp-classic-muted);
+  font-size: 9px;
+}
+
+#finpilot-extension-root .fp-watchlist-scan.fp-icon-button {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: var(--fp-classic-text);
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: 30px;
+}
+
+#finpilot-extension-root .fp-scan-list {
+  display: grid;
+  gap: 7px;
+  padding: 8px;
+}
+
+#finpilot-extension-root .fp-scan-results {
+  display: grid;
+}
+
+#finpilot-extension-root .fp-scan-group {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: grid;
+}
+
+#finpilot-extension-root .fp-scan-group-title,
+#finpilot-extension-root .fp-scan-section-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 11px 0;
+}
+
+#finpilot-extension-root .fp-scan-group-title strong,
+#finpilot-extension-root .fp-scan-section-head strong {
+  color: rgba(247, 250, 252, 0.9);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-scan-group-title span,
+#finpilot-extension-root .fp-scan-section-head span {
+  color: rgba(247, 250, 252, 0.48);
+  font-size: 9px;
+}
+
+#finpilot-extension-root .fp-scan-section-head {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#finpilot-extension-root .fp-scan-row {
+  appearance: none;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: var(--fp-classic-text);
+  cursor: pointer;
+  display: grid;
+  font: inherit;
+  gap: 8px;
+  grid-template-columns: 20px 74px minmax(0, 1fr);
+  min-height: 62px;
+  padding: 7px 9px;
+  text-align: left;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-scan-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(250, 204, 21, 0.2);
+}
+
+#finpilot-extension-root .fp-scan-rank {
+  color: rgba(247, 250, 252, 0.42);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
+}
+
+#finpilot-extension-root .fp-scan-symbol,
+#finpilot-extension-root .fp-scan-reading {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-scan-symbol strong {
+  color: var(--fp-classic-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#finpilot-extension-root .fp-scan-symbol > span {
+  color: var(--fp-classic-muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-scan-change {
+  font-style: normal;
+  margin-left: 3px;
+}
+
+#finpilot-extension-root .fp-scan-change.fp-up {
+  color: #4ade80;
+}
+
+#finpilot-extension-root .fp-scan-change.fp-down {
+  color: #fb7185;
+}
+
+#finpilot-extension-root .fp-scan-label {
+  color: rgba(247, 250, 252, 0.84);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+#finpilot-extension-root .fp-scan-pressure .fp-scan-label {
+  color: #fca5a5;
+}
+
+#finpilot-extension-root .fp-scan-support .fp-scan-label {
+  color: #86efac;
+}
+
+#finpilot-extension-root .fp-scan-neutral .fp-scan-label {
+  color: #fde68a;
+}
+
+#finpilot-extension-root .fp-scan-reading small {
+  color: rgba(247, 250, 252, 0.56);
+  display: grid;
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+  gap: 1px;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-scan-reading small span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-scan-expand {
+  align-self: center;
+  background: rgba(250, 204, 21, 0.13);
+  border: 1px solid rgba(250, 204, 21, 0.26);
+  border-radius: 999px;
+  color: #fde68a;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 850;
+  min-height: 31px;
+  padding: 0 12px;
+}
+
+#finpilot-extension-root .fp-scan-expand:hover {
+  background: rgba(250, 204, 21, 0.2);
+  border-color: rgba(250, 204, 21, 0.42);
+}
+
+#finpilot-extension-root .fp-scan-footnote {
+  color: rgba(247, 250, 252, 0.48);
+  font-size: 9px;
+  line-height: 1.4;
+  margin: 0;
+  padding: 2px 12px 13px;
+}
+
+#finpilot-extension-root .fp-history-view-list {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+#finpilot-extension-root .fp-chat-history-item {
+  align-items: flex-start;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 13px;
+  color: rgba(248, 250, 252, 0.9);
+  display: flex;
+  gap: 9px;
+  min-height: 70px;
+  padding: 10px;
+  text-align: left;
+  width: 100%;
+}
+
+#finpilot-extension-root .fp-chat-history-item:hover {
+  background: rgba(20, 32, 51, 0.88);
+  border-color: rgba(250, 204, 21, 0.28);
+}
+
+#finpilot-extension-root .fp-history-dot {
+  background: linear-gradient(180deg, var(--fp-classic-yellow), var(--fp-classic-green));
+  border-radius: 999px;
+  flex: 0 0 4px;
+  height: 34px;
+  width: 4px;
+}
+
+#finpilot-extension-root .fp-settings-view,
+#finpilot-extension-root .fp-radar-view {
+  background: transparent;
+}
+
+#finpilot-extension-root .fp-settings-section,
+#finpilot-extension-root .fp-view-heading,
+#finpilot-extension-root .fp-radar-status-row,
+#finpilot-extension-root .fp-radar-rules,
+#finpilot-extension-root .fp-alert-email-settings,
+#finpilot-extension-root .fp-alert-history {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+#finpilot-extension-root .fp-settings-key,
+#finpilot-extension-root .fp-alert-input {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  color: var(--fp-classic-text);
+}
+
+#finpilot-extension-root .fp-settings-key:focus,
+#finpilot-extension-root .fp-alert-input:focus {
+  border-color: rgba(250, 204, 21, 0.54);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1);
+}
+
+#finpilot-extension-root .fp-radar-toggle,
+#finpilot-extension-root .fp-radar-email-toggle,
+#finpilot-extension-root .fp-alert-test {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  color: var(--fp-classic-muted);
+}
+
+#finpilot-extension-root .fp-radar-toggle.fp-active,
+#finpilot-extension-root .fp-radar-email-toggle.fp-active {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #bbf7d0;
+}
+
+#finpilot-extension-root .fp-alert-save {
+  background: var(--fp-classic-yellow);
+  border-color: var(--fp-classic-yellow);
+  border-radius: 10px;
+  color: #111827;
+}
+
+#finpilot-extension-root .fp-panel-view::-webkit-scrollbar,
+#finpilot-extension-root .fp-subview-content::-webkit-scrollbar,
+#finpilot-extension-root .fp-chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+#finpilot-extension-root .fp-panel-view::-webkit-scrollbar-track,
+#finpilot-extension-root .fp-subview-content::-webkit-scrollbar-track,
+#finpilot-extension-root .fp-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#finpilot-extension-root .fp-panel-view::-webkit-scrollbar-thumb,
+#finpilot-extension-root .fp-subview-content::-webkit-scrollbar-thumb,
+#finpilot-extension-root .fp-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.34);
+  border-radius: 999px;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-launcher,
+  #finpilot-extension-root .fp-launcher.fp-has-alert {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  #finpilot-extension-root .fp-chat-panel {
+    bottom: 74px;
+    height: min(580px, calc(100vh - 94px));
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #finpilot-extension-root .fp-launcher {
+    transition: none;
+  }
+}
+
+/* Compact Battle Beacons on the chart timeline. */
+#finpilot-extension-root .fp-signal-layer {
+  container-type: inline-size;
+  pointer-events: none;
+  position: fixed;
+}
+
+#finpilot-extension-root .fp-signal-toolbar {
+  align-items: center;
+  background: rgba(5, 10, 18, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 4px;
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 28%;
+  top: -38px;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+#finpilot-extension-root .fp-signal-chart-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: rgba(226, 232, 240, 0.88);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 9px;
+  gap: 5px;
+  height: 24px;
+  letter-spacing: 0;
+  padding: 0 7px;
+  pointer-events: auto;
+}
+
+#finpilot-extension-root .fp-signal-chart-toggle:hover,
+#finpilot-extension-root .fp-signal-chart-toggle:focus-visible {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+#finpilot-extension-root .fp-signal-chart-toggle:focus-visible {
+  outline: 2px solid rgba(226, 232, 240, 0.72);
+  outline-offset: -2px;
+}
+
+#finpilot-extension-root .fp-signal-chart-toggle > i {
+  background: #64748b;
+  border-radius: 50%;
+  height: 6px;
+  width: 6px;
+}
+
+#finpilot-extension-root .fp-signal-chart-toggle strong {
+  color: #94a3b8;
+  font-size: 8px;
+  letter-spacing: 0;
+}
+
+#finpilot-extension-root .fp-signal-chart-toggle[aria-pressed="true"] > i {
+  background: #34d399;
+}
+
+#finpilot-extension-root .fp-signal-chart-toggle[aria-pressed="true"] strong {
+  color: #6ee7b7;
+}
+
+#finpilot-extension-root .fp-signal-toolbar-active .fp-signal-chart-toggle {
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+#finpilot-extension-root .fp-signal-legend {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: rgba(226, 232, 240, 0.78);
+  display: flex;
+  font-size: 9px;
+  gap: 7px;
+  line-height: 1.2;
+  max-width: 220px;
+  overflow: hidden;
+  padding: 0 7px;
+  position: static;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-signal-legend span {
+  align-items: center;
+  display: inline-flex;
+  gap: 3px;
+  min-width: 0;
+}
+
+#finpilot-extension-root .fp-signal-legend em {
+  border-left: 1px solid rgba(148, 163, 184, 0.18);
+  color: rgba(203, 213, 225, 0.72);
+  font-size: 8px;
+  font-style: normal;
+  padding-left: 7px;
+}
+
+#finpilot-extension-root .fp-signal-dot {
+  border-radius: 2px;
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 6px;
+  width: 6px;
+}
+
+#finpilot-extension-root .fp-signal-dot-support {
+  background: #34d399;
+}
+
+#finpilot-extension-root .fp-signal-dot-pressure {
+  background: #fb7185;
+}
+
+#finpilot-extension-root .fp-signal-dot-contested {
+  background: #facc15;
+}
+
+#finpilot-extension-root .fp-signal-status {
+  background: rgba(5, 10, 18, 0.66);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 4px;
+  color: rgba(203, 213, 225, 0.72);
+  font-size: 8px;
+  line-height: 1.2;
+  max-width: 160px;
+  overflow: hidden;
+  padding: 3px 5px;
+  pointer-events: none;
+  position: absolute;
+  right: 8px;
+  text-overflow: ellipsis;
+  top: 5px;
+  white-space: nowrap;
+}
+
+#finpilot-extension-root .fp-signal-legend .fp-signal-status {
+  background: transparent;
+  border: 0;
+  max-width: 120px;
+  padding: 0;
+  position: static;
+}
+
+#finpilot-extension-root .fp-signal-marker-wrap {
+  bottom: 22px;
+  height: 30px;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 30px;
+}
+
+#finpilot-extension-root .fp-signal-marker-wrap .fp-signal-marker {
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  transform: none;
+}
+
+#finpilot-extension-root .fp-signal-track {
+  align-items: center;
+  background: #0f172a;
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  border-radius: 999px;
+  bottom: -8px;
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  font-size: 10px;
+  font-weight: 900;
+  height: 16px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: -8px;
+  width: 16px;
+  z-index: 4;
+}
+
+#finpilot-extension-root .fp-signal-track:hover,
+#finpilot-extension-root .fp-signal-track:focus-visible {
+  background: #facc15;
+  border-color: #fde68a;
+  color: #111827;
+}
+
+#finpilot-extension-root .fp-signal-track.fp-active,
+#finpilot-extension-root .fp-signal-track:disabled {
+  background: #166534;
+  border-color: #86efac;
+  color: #dcfce7;
+  cursor: default;
+}
+
+#finpilot-extension-root .fp-signal-marker {
+  --fp-signal-border: #cbd5e1;
+  --fp-signal-color: #94a3b8;
+  --fp-signal-fill: #334155;
+  background: transparent;
+  border: 0;
+  bottom: 22px;
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 30px;
+  margin: 0;
+  max-width: 30px;
+  min-width: 30px;
+  opacity: 0.92;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 30px;
+}
+
+#finpilot-extension-root .fp-signal-marker-support {
+  --fp-signal-border: #6ee7b7;
+  --fp-signal-color: #34d399;
+  --fp-signal-fill: #065f46;
+}
+
+#finpilot-extension-root .fp-signal-marker-pressure {
+  --fp-signal-border: #fda4af;
+  --fp-signal-color: #fb7185;
+  --fp-signal-fill: #881337;
+}
+
+#finpilot-extension-root .fp-signal-marker-contested {
+  --fp-signal-border: #fde68a;
+  --fp-signal-color: #facc15;
+  --fp-signal-fill: #713f12;
+}
+
+#finpilot-extension-root .fp-signal-rail {
+  background: color-mix(in srgb, var(--fp-signal-color) 13%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--fp-signal-color) 48%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--fp-signal-color) 24%, transparent);
+  border-radius: 2px 2px 0 0;
+  bottom: 2px;
+  box-sizing: border-box;
+  height: var(--fp-signal-rail-height, 180px);
+  left: 50%;
+  opacity: 0.76;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 7px;
+}
+
+#finpilot-extension-root .fp-signal-stem {
+  background: var(--fp-signal-color);
+  border-radius: 1px;
+  bottom: 2px;
+  height: 13px;
+  left: 50%;
+  opacity: 0.72;
+  position: absolute;
+  transform: translateX(-50%);
+  transition: height 120ms ease;
+  width: 2px;
+  z-index: 1;
+}
+
+#finpilot-extension-root .fp-signal-beacon,
+#finpilot-extension-root .fp-signal-marker > span:not([class]) {
+  align-items: center;
+  background: var(--fp-signal-fill);
+  border: 1px solid var(--fp-signal-border);
+  border-radius: 3px;
+  bottom: 11px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.34);
+  box-sizing: border-box;
+  color: #f8fafc;
+  display: flex;
+  height: 11px;
+  justify-content: center;
+  left: 50%;
+  min-width: 15px;
+  padding: 0 2px;
+  position: absolute;
+  transform: translateX(-50%);
+  transition: border-color 120ms ease, bottom 120ms ease;
+  width: max-content;
+  z-index: 2;
+}
+
+#finpilot-extension-root .fp-signal-rank {
+  color: inherit;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+#finpilot-extension-root .fp-signal-marker-primary {
+  opacity: 1;
+  z-index: 2;
+}
+
+#finpilot-extension-root .fp-signal-marker-primary .fp-signal-rail {
+  opacity: 0.92;
+  width: 9px;
+}
+
+#finpilot-extension-root .fp-signal-marker-primary .fp-signal-beacon,
+#finpilot-extension-root .fp-signal-marker-primary > span:not([class]) {
+  border-color: var(--fp-signal-color);
+  border-width: 2px;
+  height: 12px;
+  min-width: 18px;
+}
+
+#finpilot-extension-root .fp-signal-marker:hover,
+#finpilot-extension-root .fp-signal-marker:focus-visible {
+  opacity: 1;
+}
+
+#finpilot-extension-root .fp-signal-marker:focus-visible {
+  outline: 2px solid rgba(226, 232, 240, 0.72);
+  outline-offset: 1px;
+}
+
+#finpilot-extension-root .fp-signal-marker:hover .fp-signal-stem,
+#finpilot-extension-root .fp-signal-marker:focus-visible .fp-signal-stem {
+  height: 17px;
+  opacity: 0.9;
+}
+
+#finpilot-extension-root .fp-signal-marker:hover .fp-signal-beacon,
+#finpilot-extension-root .fp-signal-marker:focus-visible .fp-signal-beacon,
+#finpilot-extension-root .fp-signal-marker:hover > span:not([class]),
+#finpilot-extension-root .fp-signal-marker:focus-visible > span:not([class]) {
+  border-color: var(--fp-signal-color);
+  bottom: 15px;
+}
+
+@container (max-width: 520px) {
+  #finpilot-extension-root .fp-signal-toolbar {
+    left: 8px;
+    right: auto;
+    top: 5px;
+  }
+
+  #finpilot-extension-root .fp-signal-legend {
+    gap: 5px;
+    max-width: 48px;
+  }
+
+  #finpilot-extension-root .fp-signal-legend span:not(.fp-signal-status) {
+    font-size: 0;
+    gap: 0;
+  }
+
+  #finpilot-extension-root .fp-signal-legend em {
+    display: none;
+  }
+
+  #finpilot-extension-root .fp-signal-status {
+    max-width: calc(100% - 72px);
+  }
+}
+
+@container (min-width: 521px) and (max-width: 720px) {
+  #finpilot-extension-root .fp-signal-toolbar {
+    left: 8px;
+    right: auto;
+    top: 5px;
+  }
+
+  #finpilot-extension-root .fp-signal-legend {
+    gap: 6px;
+    max-width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #finpilot-extension-root .fp-signal-stem,
+  #finpilot-extension-root .fp-signal-rail,
+  #finpilot-extension-root .fp-signal-beacon,
+  #finpilot-extension-root .fp-signal-marker > span:not([class]) {
+    transition: none;
+  }
+}
+
+#finpilot-extension-root .fp-widget-section-label {
+  color: rgba(134, 239, 172, 0.78);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+#finpilot-extension-root .fp-widget-battle-label {
+  margin-top: 11px;
+}
+
+#finpilot-extension-root .fp-widget-evidence-label {
+  margin-top: 10px;
+}
+
+#finpilot-extension-root .fp-widget-section-label + .fp-widget-title {
+  margin-top: 4px;
+}
+
+#finpilot-extension-root .fp-widget-evidence-label + .fp-keywords {
+  margin-top: 6px;
+}
+
+#finpilot-extension-root .fp-battle-level-row span {
+  font-size: 8px;
+  text-transform: uppercase;
+}
+
+/* FinPilot 0.12.0: transient readiness hint beside the launcher. */
+#finpilot-extension-root .fp-launcher-ready-tip {
+  align-items: center;
+  background: rgba(13, 24, 39, 0.96);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  border-radius: 8px;
+  bottom: 27px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color: #d1fae5;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  min-height: 30px;
+  opacity: 0;
+  padding: 0 10px;
+  pointer-events: none;
+  position: fixed;
+  right: 80px;
+  transform: translateX(6px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  white-space: nowrap;
+  z-index: 2147483646;
+}
+
+#finpilot-extension-root .fp-launcher-ready-tip.fp-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#finpilot-extension-root .fp-launcher-ready-tip.fp-hidden {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-launcher-ready-tip {
+    bottom: 23px;
+    right: 72px;
+  }
+}
+
+/* --- Bar Replay Arena ---------------------------------------------------- */
+#finpilot-extension-root .fp-arena-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#finpilot-extension-root .fp-arena-intro,
+#finpilot-extension-root .fp-arena-note {
+  color: var(--fp-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+#finpilot-extension-root .fp-arena-prompt {
+  font-size: 13px;
+  margin: 0;
+}
+#finpilot-extension-root .fp-arena-error {
+  color: var(--fp-red);
+  font-size: 12px;
+  margin: 0;
+}
+#finpilot-extension-root .fp-arena-label {
+  color: var(--fp-muted);
+  display: block;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+#finpilot-extension-root .fp-arena-start-row {
+  display: flex;
+  gap: 8px;
+}
+#finpilot-extension-root .fp-arena-symbol {
+  background: var(--fp-soft);
+  border: 1px solid var(--fp-border);
+  border-radius: 10px;
+  color: var(--fp-text);
+  flex: 1;
+  font-size: 14px;
+  padding: 9px 12px;
+  text-transform: uppercase;
+}
+#finpilot-extension-root .fp-arena-begin,
+#finpilot-extension-root .fp-arena-advance,
+#finpilot-extension-root .fp-arena-exit,
+#finpilot-extension-root .fp-arena-decide,
+#finpilot-extension-root .fp-arena-reset {
+  background: var(--fp-soft);
+  border: 1px solid var(--fp-border);
+  border-radius: 10px;
+  color: var(--fp-text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 14px;
+  transition: filter 0.15s ease;
+}
+#finpilot-extension-root .fp-arena-begin:hover,
+#finpilot-extension-root .fp-arena-advance:hover,
+#finpilot-extension-root .fp-arena-exit:hover,
+#finpilot-extension-root .fp-arena-decide:hover,
+#finpilot-extension-root .fp-arena-reset:hover {
+  filter: brightness(1.18);
+}
+#finpilot-extension-root .fp-arena-begin:disabled,
+#finpilot-extension-root .fp-arena-exit:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+#finpilot-extension-root .fp-arena-session-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+#finpilot-extension-root .fp-arena-session-head strong {
+  font-size: 15px;
+}
+#finpilot-extension-root .fp-arena-session-head span {
+  color: var(--fp-muted);
+  display: block;
+  font-size: 11px;
+}
+#finpilot-extension-root .fp-arena-reset {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#finpilot-extension-root .fp-arena-chart {
+  align-items: stretch;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid var(--fp-border);
+  border-radius: 10px;
+  display: flex;
+  gap: 2px;
+  height: 132px;
+  padding: 8px;
+}
+#finpilot-extension-root .fp-arena-candle {
+  flex: 1;
+  position: relative;
+}
+#finpilot-extension-root .fp-arena-wick,
+#finpilot-extension-root .fp-arena-body {
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+}
+#finpilot-extension-root .fp-arena-wick {
+  width: 1px;
+}
+#finpilot-extension-root .fp-arena-body {
+  border-radius: 1px;
+  width: 72%;
+}
+#finpilot-extension-root .fp-arena-up .fp-arena-wick,
+#finpilot-extension-root .fp-arena-up .fp-arena-body {
+  background: var(--fp-green);
+}
+#finpilot-extension-root .fp-arena-down .fp-arena-wick,
+#finpilot-extension-root .fp-arena-down .fp-arena-body {
+  background: var(--fp-red);
+}
+#finpilot-extension-root .fp-arena-entry .fp-arena-body {
+  box-shadow: 0 0 0 2px var(--fp-yellow);
+}
+#finpilot-extension-root .fp-arena-invalidation {
+  align-items: flex-start;
+  color: var(--fp-muted);
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  line-height: 1.4;
+}
+#finpilot-extension-root .fp-arena-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#finpilot-extension-root .fp-arena-decide {
+  flex: 1 1 88px;
+  min-width: 88px;
+}
+#finpilot-extension-root .fp-arena-invalidation input:focus-visible {
+  outline: 2px solid var(--fp-green);
+  outline-offset: 2px;
+}
+#finpilot-extension-root .fp-arena-plan-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#finpilot-extension-root .fp-arena-plan-grid label {
+  color: var(--fp-muted);
+  display: grid;
+  font-size: 10px;
+  gap: 5px;
+}
+#finpilot-extension-root .fp-arena-plan-grid label:nth-child(-n + 2) {
+  grid-column: 1 / -1;
+}
+#finpilot-extension-root .fp-arena-plan-grid input,
+#finpilot-extension-root .fp-arena-plan-grid select,
+#finpilot-extension-root .fp-arena-exit-control input {
+  background: rgba(2, 8, 18, 0.72);
+  border: 1px solid var(--fp-border);
+  border-radius: 8px;
+  color: var(--fp-text);
+  font: inherit;
+  min-width: 0;
+  outline: none;
+  padding: 8px;
+  width: 100%;
+}
+#finpilot-extension-root .fp-arena-plan-grid input:focus,
+#finpilot-extension-root .fp-arena-plan-grid select:focus,
+#finpilot-extension-root .fp-arena-exit-control input:focus {
+  border-color: rgba(34, 197, 94, 0.72);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.12);
+}
+#finpilot-extension-root .fp-arena-long {
+  border-color: rgba(34, 197, 94, 0.5);
+}
+#finpilot-extension-root .fp-arena-short {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+#finpilot-extension-root .fp-arena-advance {
+  flex: 1;
+}
+#finpilot-extension-root .fp-arena-exit {
+  border-color: rgba(250, 204, 21, 0.45);
+  flex: 0 0 auto;
+}
+#finpilot-extension-root .fp-arena-exit-control {
+  color: var(--fp-muted);
+  display: grid;
+  flex: 1 1 150px;
+  font-size: 10px;
+  gap: 4px;
+}
+#finpilot-extension-root .fp-arena-trade-stats,
+#finpilot-extension-root .fp-arena-score-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#finpilot-extension-root .fp-arena-trade-stats span,
+#finpilot-extension-root .fp-arena-score-metrics span {
+  color: var(--fp-muted);
+  font-size: 12px;
+}
+#finpilot-extension-root .fp-arena-trade-stats strong,
+#finpilot-extension-root .fp-arena-score-metrics strong {
+  color: var(--fp-text);
+}
+#finpilot-extension-root .fp-arena-score {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--fp-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+#finpilot-extension-root .fp-arena-score-total {
+  align-items: baseline;
+  display: flex;
+  gap: 8px;
+}
+#finpilot-extension-root .fp-arena-score-total strong {
+  font-size: 30px;
+}
+#finpilot-extension-root .fp-arena-score-total span {
+  color: var(--fp-muted);
+  font-size: 12px;
+}
+#finpilot-extension-root .fp-arena-score-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#finpilot-extension-root .fp-arena-score-breakdown li {
+  color: var(--fp-muted);
+  display: flex;
+  font-size: 12px;
+  justify-content: space-between;
+}
+#finpilot-extension-root .fp-arena-score-breakdown strong {
+  color: var(--fp-text);
+}
+/* FinPilot 0.12.0: Bar Replay Arena persistent achievement board. */
+#finpilot-extension-root .fp-arena-stats {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--fp-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+#finpilot-extension-root .fp-arena-stats-head {
+  align-items: baseline;
+  color: var(--fp-text);
+  display: flex;
+  font-weight: 600;
+  justify-content: space-between;
+}
+#finpilot-extension-root .fp-arena-stats-head em {
+  color: var(--fp-muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+#finpilot-extension-root .fp-arena-stats-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+}
+#finpilot-extension-root .fp-arena-stat {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--fp-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+  text-align: center;
+}
+#finpilot-extension-root .fp-arena-stat strong {
+  color: var(--fp-text);
+  font-size: 22px;
+}
+#finpilot-extension-root .fp-arena-stat span {
+  color: var(--fp-muted);
+  font-size: 11px;
+}
+#finpilot-extension-root .fp-arena-stats-symbols {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#finpilot-extension-root .fp-arena-stats-symbols li {
+  align-items: baseline;
+  color: var(--fp-muted);
+  display: grid;
+  font-size: 12px;
+  gap: 8px;
+  grid-template-columns: auto auto 1fr;
+}
+#finpilot-extension-root .fp-arena-stats-symbols strong {
+  color: var(--fp-text);
+}
+#finpilot-extension-root .fp-arena-stats-symbols em {
+  color: var(--fp-muted);
+  font-style: normal;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* FinPilot 0.13.0: F0 onboarding and keyboard-first alert controls. */
+#finpilot-extension-root .fp-onboarding-layer {
+  align-items: center;
+  background: rgba(4, 7, 14, 0.68);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 18px;
+  pointer-events: auto;
+  position: fixed;
+  z-index: 2147483000;
+}
+#finpilot-extension-root .fp-onboarding-dialog {
+  background: #191827;
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+  color: #f6f6fa;
+  max-width: 380px;
+  outline: none;
+  padding: 22px;
+  position: relative;
+  width: 100%;
+}
+#finpilot-extension-root .fp-onboarding-close {
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 24px;
+  height: 44px;
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 44px;
+}
+#finpilot-extension-root .fp-onboarding-progress {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+#finpilot-extension-root .fp-onboarding-progress span {
+  background: rgba(148, 163, 184, 0.26);
+  border-radius: 99px;
+  height: 4px;
+  width: 30px;
+}
+#finpilot-extension-root .fp-onboarding-progress span.fp-active {
+  background: #7dd3fc;
+}
+#finpilot-extension-root .fp-onboarding-eyebrow {
+  color: #7dd3fc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#finpilot-extension-root .fp-onboarding-dialog h2 {
+  font-size: 22px;
+  line-height: 1.18;
+  margin: 10px 0 8px;
+}
+#finpilot-extension-root .fp-onboarding-dialog p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+}
+#finpilot-extension-root .fp-onboarding-actions {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto 1fr auto auto;
+  margin-top: 22px;
+}
+#finpilot-extension-root .fp-onboarding-actions button,
+#finpilot-extension-root .fp-alert-filter,
+#finpilot-extension-root .fp-alert-mark-all,
+#finpilot-extension-root .fp-alert-item-actions button,
+#finpilot-extension-root .fp-onboarding-restart {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 7px;
+  color: #dbeafe;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  min-height: 30px;
+  padding: 5px 9px;
+}
+#finpilot-extension-root .fp-onboarding-skip,
+#finpilot-extension-root .fp-onboarding-back {
+  background: transparent;
+  color: #94a3b8;
+}
+#finpilot-extension-root .fp-onboarding-next,
+#finpilot-extension-root .fp-onboarding-restart {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #bae6fd;
+}
+#finpilot-extension-root .fp-onboarding-actions button:hover,
+#finpilot-extension-root .fp-onboarding-close:hover,
+#finpilot-extension-root .fp-onboarding-restart:hover,
+#finpilot-extension-root .fp-alert-filter:hover,
+#finpilot-extension-root .fp-alert-mark-all:hover,
+#finpilot-extension-root .fp-alert-item-actions button:hover {
+  filter: brightness(1.18);
+}
+#finpilot-extension-root .fp-onboarding-actions button:focus-visible,
+#finpilot-extension-root .fp-onboarding-close:focus-visible,
+#finpilot-extension-root .fp-onboarding-restart:focus-visible,
+#finpilot-extension-root .fp-alert-filter:focus-visible,
+#finpilot-extension-root .fp-alert-mark-all:focus-visible,
+#finpilot-extension-root .fp-alert-item-actions button:focus-visible,
+#finpilot-extension-root .fp-chat-menu-item:focus-visible,
+#finpilot-extension-root .fp-chat-menu-toggle:focus-visible,
+#finpilot-extension-root .fp-chat-close:focus-visible,
+#finpilot-extension-root .fp-chat-back:focus-visible {
+  box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.32);
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+#finpilot-extension-root .fp-onboarding-restart {
+  margin-top: 9px;
+  width: 100%;
+}
+#finpilot-extension-root .fp-alert-history-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+#finpilot-extension-root .fp-alert-mark-all {
+  background: rgba(125, 211, 252, 0.1);
+  color: #bae6fd;
+  font-size: 9px;
+  min-height: 24px;
+}
+#finpilot-extension-root .fp-alert-mark-all:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+#finpilot-extension-root .fp-alert-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0 2px;
+}
+#finpilot-extension-root .fp-alert-filter {
+  background: rgba(148, 163, 184, 0.08);
+  color: #a8a8ba;
+  font-size: 9px;
+  min-height: 25px;
+}
+#finpilot-extension-root .fp-alert-filter span {
+  color: inherit;
+  font-size: 8px;
+}
+#finpilot-extension-root .fp-alert-filter.fp-active {
+  background: rgba(125, 211, 252, 0.16);
+  border-color: rgba(125, 211, 252, 0.42);
+  color: #e0f2fe;
+}
+#finpilot-extension-root .fp-alert-item.fp-alert-read-state {
+  opacity: 0.72;
+}
+#finpilot-extension-root .fp-alert-item.fp-alert-snoozed {
+  border-left: 2px solid rgba(250, 204, 21, 0.56);
+  padding-left: 8px;
+}
+#finpilot-extension-root .fp-alert-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#finpilot-extension-root .fp-alert-item-actions button {
+  background: rgba(148, 163, 184, 0.08);
+  color: #cbd5e1;
+  font-size: 8px;
+  min-height: 23px;
+}
+
+@media (max-width: 520px) {
+  #finpilot-extension-root .fp-onboarding-layer {
+    padding: 12px;
+  }
+  #finpilot-extension-root .fp-onboarding-dialog {
+    padding: 18px;
+  }
+  #finpilot-extension-root .fp-onboarding-actions {
+    grid-template-columns: auto 1fr auto;
+  }
+  #finpilot-extension-root .fp-onboarding-next {
+    grid-column: 2 / -1;
+  }
+}
+/* Workbench navigation and readable controls share the existing dark palette. */
+#finpilot-extension-root .fp-chat-panel { grid-template-rows: auto auto minmax(0, 1fr); }
+#finpilot-extension-root.fp-panel-expanded .fp-chat-panel { width: min(660px, calc(100vw - 28px)); height: min(760px, calc(100vh - 108px)); }
+#finpilot-extension-root .fp-main-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 7px; border-bottom: 1px solid rgba(148,163,184,.2); }
+#finpilot-extension-root .fp-main-nav button { border: 0; border-radius: 6px; min-height: 38px; padding: 7px 8px; background: transparent; color: #cbd5e1; cursor: pointer; white-space: nowrap; font-size: 12px; }
+#finpilot-extension-root .fp-main-nav button.fp-active { background: rgba(125,211,176,.16); color: #a6e6cd; }
+#finpilot-extension-root .fp-main-nav .fp-open-workspace { color: #a6e6cd; grid-column: 1 / -1; background: rgba(125,211,176,.08); }
+#finpilot-extension-root .fp-chat-menu-toggle,
+#finpilot-extension-root .fp-chat-close,
+#finpilot-extension-root .fp-chat-back,
+#finpilot-extension-root .fp-panel-expand { width: 44px; height: 44px; min-width: 44px; border-radius: 8px; cursor: pointer; }
+#finpilot-extension-root .fp-panel-expand { background: rgba(255,255,255,.06); color: #cbd5e1; border: 1px solid rgba(148,163,184,.2); }
+#finpilot-extension-root .fp-chat-message, #finpilot-extension-root .fp-chat-message-body { font-size: 14px; line-height: 1.6; }
+#finpilot-extension-root .fp-chat-menu-item span,
+#finpilot-extension-root .fp-settings-mode-note,
+#finpilot-extension-root .fp-mode-card small,
+#finpilot-extension-root .fp-chat-empty p,
+#finpilot-extension-root .fp-alert-item small,
+#finpilot-extension-root .fp-setup-footnote,
+#finpilot-extension-root .fp-chat-subtitle { font-size: 12px; line-height: 1.5; }
+#finpilot-extension-root .fp-alert-item-actions button,
+#finpilot-extension-root .fp-alert-filter,
+#finpilot-extension-root .fp-alert-mark-all,
+#finpilot-extension-root .fp-setup-plan-save,
+#finpilot-extension-root .fp-setup-plan-remove { font-size: 12px; min-height: 36px; }
+#finpilot-extension-root .fp-chat-send, #finpilot-extension-root .fp-chat-send:hover { background: #7dd3b0; color: #10231e; }
+#finpilot-extension-root .fp-launcher, #finpilot-extension-root .fp-launcher.fp-active,
+#finpilot-extension-root .fp-launcher:hover, #finpilot-extension-root .fp-launcher.fp-has-alert { background: #7dd3b0; color: #10231e; }
+#finpilot-extension-root .fp-radar-view { display: flex; flex-direction: column; }
+#finpilot-extension-root .fp-radar-status-row { order: 0; }
+#finpilot-extension-root .fp-alert-history { order: 1; }
+#finpilot-extension-root .fp-radar-config { order: 2; margin-top: 16px; }
+#finpilot-extension-root .fp-radar-config summary,
+#finpilot-extension-root .fp-settings-section summary { cursor: pointer; padding: 10px 0; color: #cbd5e1; font-size: 13px; }
+#finpilot-extension-root .fp-main-nav button:focus-visible,
+#finpilot-extension-root .fp-panel-expand:focus-visible { outline: 2px solid #7dd3b0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #finpilot-extension-root *, #finpilot-extension-root *::before, #finpilot-extension-root *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.fp-setup-health-warning {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(221, 139, 42, 0.45);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 244, 222, 0.96), rgba(255, 250, 239, 0.9));
+  color: #6e4310;
+}
+
+.fp-setup-health-warning span {
+  font-size: 12px;
+  line-height: 1.45;
+}

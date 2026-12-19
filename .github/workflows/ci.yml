@@ -1,0 +1,28 @@
+name: FinPilot CI
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JavaScript syntax
+        run: node tools/check-syntax.js
+      - name: Offline regressions
+        run: node tools/run-regressions.js
+      - name: Secret scan
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools/scan-secrets.ps1 -RootPath .
+      - name: Diff hygiene
+        run: git diff --check
